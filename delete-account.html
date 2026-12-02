@@ -142,7 +142,7 @@
         <strong>Silinen veriler</strong>
         <ul>
           <li>Hesap ve giriş bilgileri (e-posta adresi, şifre)</li>
-          <li>Profil bilgileri (ad, soyad, takma ad, telefon numarası)</li>
+          <li>Profil bilgileri (varsa, eski hesaplarda ad, soyad, takma ad, telefon numarası)</li>
           <li>Phy bakiyesi; soru, görev, reklam ve günlük ödül geçmişi</li>
           <li>Hediye kartı siparişleri ve teslimat e-postası</li>
           <li>Bildirimler, davet bilgileri, cihaz ve hile önleme kayıtları</li>
@@ -151,6 +151,7 @@
         <ul>
           <li>Yönetici işlem kayıtlarında kişisel bilgi içermeyen tutar ve tarih bilgisi (muhasebe ve dolandırıcılık önleme amacıyla)</li>
           <li>VPN kontrolü için IP adresi en fazla 24 saat tutulur ve hesabınızla ilişkilendirilmez</li>
+          <li>Hata kayıtları (Sentry), Sentry hizmetinin saklama süresi boyunca tutulur</li>
           <li>Reklam ve analiz ortaklarımızın (Google AdMob vb.) kendi politikalarına göre tuttuğu veriler için ilgili ortağın gizlilik politikası geçerlidir</li>
         </ul>
         Silme işlemi anında gerçekleşir. Giriş yapamıyorsanız, hesabınızın e-posta adresinden
@@ -160,7 +161,7 @@
         <strong>Data that is deleted</strong>
         <ul>
           <li>Account and sign-in data (email address, password)</li>
-          <li>Profile data (name, surname, nickname, phone number)</li>
+          <li>Profile data (if any, for older accounts: name, surname, nickname, phone number)</li>
           <li>Phy balance; trivia, task, ad and daily reward history</li>
           <li>Gift card orders and delivery email</li>
           <li>Notifications, referral data, device and anti-fraud records</li>
@@ -169,6 +170,7 @@
         <ul>
           <li>Amount and date entries in administrator transaction logs, without personal information (for accounting and fraud prevention)</li>
           <li>IP addresses used for VPN checks are kept for at most 24 hours and are not linked to your account</li>
+          <li>Error logs (Sentry) are kept for the retention period of the Sentry service</li>
           <li>Data held by our advertising and analytics partners (e.g. Google AdMob) is governed by their own privacy policies</li>
         </ul>
         Deletion happens immediately. If you cannot sign in, email
@@ -178,7 +180,7 @@
         <strong>Datos que se eliminan</strong>
         <ul>
           <li>Datos de cuenta e inicio de sesión (correo electrónico, contraseña)</li>
-          <li>Datos de perfil (nombre, apellido, apodo, número de teléfono)</li>
+          <li>Datos de perfil (si existen, en cuentas antiguas: nombre, apellido, apodo, número de teléfono)</li>
           <li>Saldo Phy; historial de trivia, tareas, anuncios y recompensas diarias</li>
           <li>Pedidos de tarjetas regalo y correo de entrega</li>
           <li>Notificaciones, datos de invitaciones, registros de dispositivo y antifraude</li>
@@ -187,6 +189,7 @@
         <ul>
           <li>Importe y fecha en los registros de operaciones de administración, sin datos personales (para contabilidad y prevención del fraude)</li>
           <li>Las direcciones IP usadas para la comprobación de VPN se guardan como máximo 24 horas y no se vinculan a tu cuenta</li>
+          <li>Los registros de errores (Sentry) se conservan durante el periodo de conservación del servicio Sentry</li>
           <li>Los datos que conservan nuestros socios de publicidad y análisis (p. ej. Google AdMob) se rigen por sus propias políticas de privacidad</li>
         </ul>
         La eliminación es inmediata. Si no puedes iniciar sesión, escribe desde el correo de tu cuenta a
@@ -252,7 +255,7 @@
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js" integrity="sha384-cP+QrKcaFzs7aIG1IzHGLKC5cjjlA05fYF2E7C0hqeDvsLKzwgYAS1cYhsDQB+L1" crossorigin="anonymous"></script>
   <script>
     const { createClient } = window.supabase;
     const sb = createClient(
