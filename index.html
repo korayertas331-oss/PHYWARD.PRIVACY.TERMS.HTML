@@ -1,1194 +1,733 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="no-js">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <script>
-    (function () {
-      var h = location.hash || '';
-      if (/(^|[#&])(access_token|error_code|error)=/.test(h)) {
-        location.replace('/reset-password.html' + h);
-      }
-    })();
-  </script>
-  <title>Phyward — Zamanını Ödüle Dönüştür</title>
-  <meta name="description" content="Phyward ile her saat ücretsiz Phy kazan. Reklam izle, trivia çöz, arkadaşlarını davet et. 18+"/>
-  <meta property="og:title" content="Phyward"/>
-  <meta property="og:description" content="Soru çöz, görevleri tamamla, Phy topla. Ücretsiz · 18+"/>
-  <meta property="og:image" content="https://phyward.com/img/og.jpg"/>
-  <meta property="og:image:width" content="1024"/>
-  <meta property="og:image:height" content="500"/>
-  <meta property="og:url" content="https://phyward.com"/>
-  <link rel="icon" href="/logo.jpg"/>
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Phyward ücretli mi?","acceptedAnswer":{"@type":"Answer","text":"Hayır, tamamen ücretsiz. Uygulama içi satın alma veya abonelik yoktur."}},{"@type":"Question","name":"Phy nedir, paraya çevrilebilir mi?","acceptedAnswer":{"@type":"Answer","text":"Phy, uygulama içi sanal bir puandır; nakit veya kripto para değildir, devredilemez ve satılamaz. Phy'ni yalnızca uygulamadaki Mağaza'da dijital hediye kartlarına dönüştürebilirsin."}},{"@type":"Question","name":"Nasıl Phy kazanırım?","acceptedAnswer":{"@type":"Answer","text":"Saatlik bonus (saatte bir 50 Phy), isteğe bağlı ödüllü reklamlar (her biri 100 Phy, günde en fazla 15), bilgi yarışması (her doğru cevap 15 Phy, günde en fazla 60), günlük giriş serisi (1-6. günler 50-400 Phy, 7. gün 500-3.000 Phy sürpriz) ve arkadaş daveti (davet ettiğin arkadaş 500 Phy kazanınca 1.500 Phy, en fazla 10 davet)."}},{"@type":"Question","name":"Kaç Phy ile hediye kartı alabilirim?","acceptedAnswer":{"@type":"Answer","text":"Her kartın Phy fiyatı uygulamadaki Mağaza ekranında yazar. En düşük kart 30.000 Phy ile alınır."}},{"@type":"Question","name":"Hediye kartım ne zaman gelir?","acceptedAnswer":{"@type":"Answer","text":"Talepler güvenlik kontrolünden geçer; en geç 24 saat içinde teslim etmeyi hedefliyoruz. Kod onaylanınca uygulamadaki Siparişlerim ekranında görünür. Stok yetersizliğinde Phy bakiyen iade edilir."}},{"@type":"Question","name":"Reklam izlemek zorunlu mu?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Ödüllü reklamlar tamamen isteğe bağlıdır."}},{"@type":"Question","name":"Neden 18 yaş sınırı var?","acceptedAnswer":{"@type":"Answer","text":"Phy gerçek değeri olan dijital hediye kartlarına dönüştürülebildiği için uygulama yalnızca 18 yaş ve üzeri kullanıcılar içindir."}},{"@type":"Question","name":"Birden fazla hesap açabilir miyim?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Her cihazdan yalnızca bir hesap açılabilir. Bot, VPN/proxy, emülatör kullanmak veya birden fazla hesap açmak yasaktır ve hesabın kapatılmasına neden olur."}},{"@type":"Question","name":"Hesabımı nasıl silerim?","acceptedAnswer":{"@type":"Answer","text":"Uygulamada Profil → 'Hesabı Kalıcı Olarak Sil' seçeneğini kullan; ya da phyward.com/delete-account sayfasını ziyaret et ya da support@phyward.com adresine yaz."}},{"@type":"Question","name":"Destek ekibine nasıl ulaşırım?","acceptedAnswer":{"@type":"Answer","text":"support@phyward.com adresine e-posta göndererek ulaşabilirsin."}}]}
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
-  <noscript><style>
-    .fade-up,.fade-in{opacity:1!important;transform:none!important}
-    [data-l="tr"]{display:inline!important}[data-l="en"],[data-l="es"]{display:none!important}
-    .tb[data-l="tr"]{display:block!important}.tb[data-l="en"],.tb[data-l="es"]{display:none!important}
-  </style></noscript>
-  <style>
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    :root{
-      --bg:#08040F;
-      --purple:#8B5CF6;
-      --pink:#E91E9C;
-      --purple-dim:rgba(139,92,246,.15);
-      --purple-border:rgba(139,92,246,.28);
-      --pink-dim:rgba(233,30,156,.12);
-      --gold:#F5C842;
-      --green:#22F5A0;
-      --text:#EDE8F5;
-      --muted:rgba(237,232,245,.55);
-      --muted2:rgba(237,232,245,.28);
-      --card:rgba(255,255,255,.04);
-      --card-border:rgba(255,255,255,.08);
-      --glass:rgba(255,255,255,.06);
-      --glass-border:rgba(255,255,255,.12);
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  (function () {
+    var h = location.hash || '';
+    if (/(^|[#&])(access_token|error_code|error)=/.test(h)) {
+      location.replace('/reset-password.html' + h);
     }
-    html{scroll-behavior:smooth}
-    body{
-      font-family:'Inter',system-ui,sans-serif;
-      background:var(--bg);
-      color:var(--text);
-      overflow-x:hidden;
-      -webkit-font-smoothing:antialiased;
-    }
+  })();
+</script>
+<script>document.documentElement.className='js';</script>
+<title>Phyward: Trivia çöz, Phy topla, hediye kartına çevir</title>
+<meta name="description" content="Phyward, Android için ücretsiz bir ödül uygulaması. Trivia çöz, saatlik ödülünü al, günlük serini sürdür ve topladığın Phy puanını dijital hediye kartı için kullan. 18+">
+<link rel="canonical" href="https://phyward.com">
+<meta name="theme-color" content="#08040F">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Phyward">
+<meta property="og:title" content="Phyward: Trivia çöz, Phy topla, hediye kartına çevir">
+<meta property="og:description" content="Android için ücretsiz ödül uygulaması. Saatlik ödül, trivia, günlük seri ve arkadaş daveti ile Phy topla. 18+">
+<meta property="og:image" content="https://phyward.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Phyward logosu ve segmentli ekranda 50 Phy yazısı">
+<meta property="og:url" content="https://phyward.com">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Phyward: Trivia çöz, Phy topla, hediye kartına çevir">
+<meta name="twitter:description" content="Android için ücretsiz ödül uygulaması. Saatlik ödül, trivia, günlük seri ve arkadaş daveti ile Phy topla. 18+">
+<meta name="twitter:image" content="https://phyward.com/img/og.png">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<!--FAQ-LD-START--><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Phyward ücretli mi?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Uygulama ücretsizdir; uygulama içi satın alma ya da abonelik yoktur."}},{"@type":"Question","name":"Phy nedir, paraya çevrilebilir mi?","acceptedAnswer":{"@type":"Answer","text":"Phy, uygulamada topladığın bir puandır. Parasal değeri yoktur; nakde ya da kripto paraya çevrilemez, devredilemez ve satılamaz. Phy’ı yalnızca uygulamadaki Mağaza’da dijital hediye kartı talep etmek için kullanabilirsin."}},{"@type":"Question","name":"Phy’ı nasıl toplarım?","acceptedAnswer":{"@type":"Answer","text":"Saatlik ödül (saatte bir 50 Phy), trivia (doğru cevap başına 15 Phy, günde en fazla 60), isteğe bağlı ödüllü reklamlar (her biri 100 Phy, tüm ekranlarda toplam günde en fazla 15), günlük seri (1–6. günler 50, 100, 150, 200, 300 ve 400 Phy; 7. gün 500 ile 3.000 Phy arası sürpriz kutu) ve arkadaş daveti (davet ettiğin arkadaş 500 Phy toplayınca sana 1.500 Phy, en fazla 10 davet)."}},{"@type":"Question","name":"Hediye kartı için kaç Phy gerekir?","acceptedAnswer":{"@type":"Answer","text":"Her kartın Phy fiyatı uygulamadaki Mağaza ekranında yazar. En düşük kart 30.000 Phy’den başlar."}},{"@type":"Question","name":"Hediye kartım ne zaman gelir?","acceptedAnswer":{"@type":"Answer","text":"Talepler elle kontrol edilip onaylanır. Onaylanınca kodun, genellikle 24 saat içinde, uygulamadaki Siparişlerim ekranında görünür. Ek kontrol gerekirse bu süre uzayabilir. Kart stokta yoksa Phy bakiyen iade edilir."}},{"@type":"Question","name":"Her talep karşılanır mı?","acceptedAnswer":{"@type":"Answer","text":"Hayır, her talebin karşılanacağı kesin değildir. Talepler stoka ve onaya bağlıdır; kurallara aykırı kullanım görülen hesaplarda talepler reddedilebilir."}},{"@type":"Question","name":"Reklam izlemek zorunlu mu?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Ödüllü reklamlar tamamen isteğe bağlıdır. İzlemesen de diğer tüm yollarla Phy toplayabilirsin."}},{"@type":"Question","name":"Neden 18 yaş sınırı var?","acceptedAnswer":{"@type":"Answer","text":"Phy dijital hediye kartı talep etmek için kullanılabildiğinden Phyward yalnızca 18 yaş ve üzeri kullanıcılar içindir."}},{"@type":"Question","name":"Birden fazla hesap açabilir miyim?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Her cihazda yalnızca bir hesap açılabilir. Bot, VPN/proxy, emülatör kullanmak ya da birden fazla hesap açmak yasaktır ve hesabın kapatılmasına yol açar."}},{"@type":"Question","name":"Hesabımı nasıl silerim?","acceptedAnswer":{"@type":"Answer","text":"Uygulamada Profil → “Hesabı Kalıcı Olarak Sil” seçeneğini kullan, phyward.com/delete-account sayfasını ziyaret et ya da support@phyward.com adresine yaz."}},{"@type":"Question","name":"Destek ekibine nasıl ulaşırım?","acceptedAnswer":{"@type":"Answer","text":"support@phyward.com adresine e-posta gönder."}}]}</script><!--FAQ-LD-END-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<noscript><style>.lang,.sb-ctrl,.sb-digits{display:none!important}.sb-fallback{display:block!important}.mbar{display:none!important}</style></noscript>
+<style>
+:root{
+  --night:#08040F;--plum:#130A21;--plum2:#1C0F31;--line:rgba(244,238,250,.13);
+  --ink:#F4EEFA;--mute:#BDB2CF;--dim:#988CAD;
+  --magenta:#E0067F;--pink:#FF5CB4;--indigo:#2E2A7E;--gold:#FFC93C;
+  --brand:linear-gradient(180deg,#E0067F 0%,#2E2A7E 50%,#E0067F 100%);
+  --disp:'Chakra Petch','Arial Narrow',system-ui,sans-serif;
+  --body:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --wrap:1200px;--pad:clamp(20px,5vw,48px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--disp);margin:0;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-80px;z-index:500;background:var(--gold);color:#120818;padding:12px 18px;font-weight:700;text-decoration:none;border-radius:6px}
+.skip:focus{top:12px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.chamf{--c:16px;clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
 
-    /* ── Dot texture ───────────────────────────────── */
-    body::before{
-      content:'';position:fixed;inset:0;z-index:-2;pointer-events:none;
-      background-image:radial-gradient(circle,rgba(255,255,255,.035) 1px,transparent 1px);
-      background-size:28px 28px;
-    }
+/* buttons: clip on pseudo so focus ring is not clipped */
+.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;font:700 17px/1 var(--body);text-decoration:none;color:#14081F;cursor:pointer;border:0;background:none;transition:transform .18s ease}
+.btn::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--ink);clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-mag{color:#fff}
+.btn-mag::before{background:var(--magenta)}
 
-    /* ── Aurora blobs ──────────────────────────────── */
-    .aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-    .aurora-blob{position:absolute;border-radius:50%;filter:blur(90px);mix-blend-mode:screen}
-    .aurora-1{
-      width:70vw;height:70vw;top:-20vh;left:-15vw;opacity:.18;
-      background:radial-gradient(circle,var(--purple) 0%,transparent 70%);
-      animation:aurora-move 28s ease-in-out infinite alternate;
-    }
-    .aurora-2{
-      width:55vw;height:55vw;top:30vh;right:-20vw;opacity:.14;
-      background:radial-gradient(circle,var(--pink) 0%,transparent 70%);
-      animation:aurora-move 22s ease-in-out infinite alternate-reverse;
-    }
-    .aurora-3{
-      width:40vw;height:40vw;bottom:5vh;left:25vw;opacity:.10;
-      background:radial-gradient(circle,#6366F1 0%,transparent 70%);
-      animation:aurora-move 35s ease-in-out infinite alternate;
-    }
-    @keyframes aurora-move{
-      0%{transform:translate(0,0) scale(1)}
-      100%{transform:translate(6vw,4vh) scale(1.12)}
-    }
+/* nav */
+.nav{position:sticky;top:0;z-index:100;background:rgba(8,4,15,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 20px/1 var(--disp);letter-spacing:.01em;min-height:44px}
+.pmark{width:36px;height:36px;border-radius:9px;background:var(--brand);display:grid;place-items:center;flex:none}
+.pmark svg{width:15px;height:auto}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{color:var(--mute);text-decoration:none;font-weight:500;font-size:15px;padding:12px 12px;border-radius:6px}
+.nav-links a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;padding:2px}
+.lang button{min-width:44px;min-height:44px;background:none;border:0;border-radius:6px;color:var(--mute);font:600 13px/1 var(--disp);letter-spacing:.04em;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#14081F}
+.nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media (max-width:900px){.nav-links{display:none}.lang{margin-left:auto}}
+@media (max-width:560px){.nav .btn{display:none}.brand span{font-size:18px}}
 
-    /* ── Nav ───────────────────────────────────────── */
-    nav{
-      position:fixed;top:0;left:0;right:0;z-index:200;
-      display:flex;align-items:center;justify-content:space-between;
-      padding:0 32px;height:64px;
-      background:rgba(8,4,15,.75);
-      backdrop-filter:blur(24px) saturate(160%);
-      -webkit-backdrop-filter:blur(24px) saturate(160%);
-      border-bottom:1px solid rgba(255,255,255,.06);
-      transition:height .3s,background .3s;
-    }
-    nav.nav-small{height:52px;background:rgba(8,4,15,.92)}
-    .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-    .nav-logo img{width:32px;height:32px;border-radius:9px;object-fit:cover}
-    .nav-logo span{font-weight:800;font-size:17px;color:var(--text);letter-spacing:-.3px}
-    .nav-links{display:flex;gap:28px}
-    .nav-links a{color:var(--muted);font-size:14px;font-weight:500;text-decoration:none;transition:color .18s}
-    .nav-links a:hover{color:var(--text)}
-    .nav-right{display:flex;align-items:center;gap:16px}
-    .lang-btns{display:flex;gap:4px}
-    .lang-btn{
-      background:none;border:1px solid rgba(255,255,255,.1);color:var(--muted);
-      padding:4px 11px;border-radius:20px;cursor:pointer;
-      font-size:11px;font-family:inherit;font-weight:700;letter-spacing:.5px;transition:all .18s;
-    }
-    .lang-btn.active,.lang-btn:hover{background:var(--purple-dim);border-color:var(--purple-border);color:var(--text)}
-    .nav-dl{
-      display:flex;align-items:center;gap:7px;
-      background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;
-      padding:8px 18px;border-radius:22px;
-      font-size:13px;font-weight:700;text-decoration:none;
-      transition:opacity .18s,transform .18s;
-      box-shadow:0 4px 20px rgba(139,92,246,.3);
-    }
-    .nav-dl:hover{opacity:.88;transform:translateY(-1px)}
+/* hero */
+.hero{position:relative;padding:clamp(48px,7vw,104px) 0 clamp(64px,8vw,120px);overflow:hidden}
+.hero::before{content:'';position:absolute;right:-10%;top:-20%;width:70%;height:140%;background:radial-gradient(closest-side,rgba(224,6,127,.22),rgba(46,42,126,.12) 60%,transparent);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
+.kicker{color:var(--mute);font-weight:500;font-size:16px;margin-bottom:20px}
+.kicker b{color:var(--gold);font-weight:700}
+.kicker-low{font-size:14px;margin:26px 0 0}
+.kicker-low+.fine{margin-top:6px}
+h1{font-size:clamp(38px,5.2vw,70px);line-height:1.02;font-weight:700;letter-spacing:-.02em;max-width:16ch}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--mute);max-width:54ch;margin-top:24px}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px;margin-top:36px}
+.qr{display:none;align-items:center;gap:14px;color:var(--dim);font-size:14px;max-width:250px;line-height:1.4}
+.qr img{width:84px;height:84px;background:#fff;padding:6px;border-radius:6px}
+@media (min-width:1000px){.qr{display:flex}}
+.fine{color:var(--dim);font-size:14px;margin-top:22px}
 
-    /* ── Hero ──────────────────────────────────────── */
-    .hero{
-      min-height:100vh;
-      display:flex;align-items:center;
-      padding:100px 24px 80px;
-      max-width:1180px;margin:0 auto;
-    }
-    .hero-layout{
-      display:grid;grid-template-columns:1fr auto;gap:64px;align-items:center;width:100%;
-    }
-    .hero-pill{
-      display:inline-flex;align-items:center;gap:8px;
-      background:var(--purple-dim);border:1px solid var(--purple-border);
-      border-radius:100px;padding:6px 16px 6px 8px;
-      font-size:12px;font-weight:600;color:var(--purple);
-      margin-bottom:28px;
-    }
-    .hero-pill .dot{
-      width:20px;height:20px;border-radius:50%;
-      background:linear-gradient(135deg,var(--purple),var(--pink));
-      display:flex;align-items:center;justify-content:center;font-size:10px;
-    }
-    .hero h1{
-      font-size:clamp(38px,5.5vw,72px);
-      font-weight:900;line-height:1.05;letter-spacing:-2px;margin-bottom:24px;
-    }
-    .hero h1 .grad{
-      background:linear-gradient(135deg,#C084FC 0%,var(--purple) 40%,var(--pink) 100%);
-      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-    }
-    .hero-desc{font-size:18px;color:var(--muted);line-height:1.7;max-width:520px;margin-bottom:36px}
+/* scoreboard */
+.sb{--c:22px;position:relative;padding:22px;background:linear-gradient(160deg,#2a1440,#120a20 55%,#0c0616);}
+.sb-wrap{filter:drop-shadow(0 30px 60px rgba(0,0,0,.55))}
+.sb-screen{--c:12px;background:radial-gradient(120% 90% at 50% 0%,#24103c 0%,#0a0512 70%);padding:clamp(18px,3vw,30px) clamp(16px,2.6vw,28px) clamp(14px,2vw,22px);border:1px solid rgba(255,255,255,.06)}
+.sb-digits{display:flex;align-items:flex-end;justify-content:flex-end;gap:clamp(6px,1.2vw,12px)}
+.sb-digits svg.dg{flex:1 1 0;min-width:0;max-width:86px;height:auto;overflow:visible}
+.sb-unit{font:700 clamp(20px,2.6vw,30px)/1 var(--disp);color:var(--pink);margin-left:clamp(6px,1vw,12px);padding-bottom:4px}
+.sb-fallback{display:none;font:700 64px/1 var(--disp);color:var(--pink);text-align:right}
+.ghost polygon{fill:rgba(255,255,255,.045)}
+.lit{filter:drop-shadow(0 0 7px rgba(255,60,170,.65))}
+.lit polygon{fill:url(#segfill);opacity:0;transition:opacity .22s ease}
+.lit polygon.on{opacity:1}
+.sb-cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-top:18px;padding-top:14px;border-top:1px dashed rgba(244,238,250,.18);min-height:62px}
+.sb-cap strong{font:600 20px/1.2 var(--disp)}
+.sb-cap span{color:var(--mute);font-size:15px}
+.sb-ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sb-ctrl .opt{flex:1 1 auto;min-height:44px;padding:0 12px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:6px;color:var(--mute);font:600 14px/1 var(--disp);cursor:pointer}
+.sb-ctrl .opt:hover{color:var(--ink);border-color:rgba(244,238,250,.3)}
+.sb-ctrl .opt[aria-pressed="true"]{background:var(--magenta);border-color:var(--magenta);color:#fff}
+.sb-ctrl .opt .x{display:none}
+.sb-ctrl .pp{width:44px;min-height:44px;flex:none;display:grid;place-items:center;background:none;border:1px solid var(--line);border-radius:6px;cursor:pointer;color:var(--mute)}
+.sb-ctrl .pp svg{width:16px;height:16px}
+.sb-ctrl .pp .i-play{display:none}
+.sb-ctrl .pp[data-paused="1"] .i-play{display:block}
+.sb-ctrl .pp[data-paused="1"] .i-pause{display:none}
+@media (max-width:560px){.sb-ctrl{display:grid;grid-template-columns:repeat(3,1fr)}.sb-ctrl .pp{width:auto}}
+.sb-screw{position:absolute;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.18)}
 
-    /* Glassmorphism earn pills */
-    .earn-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
-    .earn-pill{
-      display:flex;align-items:center;gap:7px;
-      background:var(--glass);border:1px solid var(--glass-border);
-      backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-      border-radius:100px;padding:8px 16px;
-      font-size:13px;font-weight:600;
-      box-shadow:0 0 20px rgba(139,92,246,.08);
-    }
-    .ep-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
-    .ep-val{color:var(--gold);font-weight:800}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  h1{max-width:16ch}
+}
 
-    .hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
-    .btn-gplay{
-      display:inline-flex;align-items:center;gap:10px;
-      background:#fff;color:#000;
-      padding:14px 28px;border-radius:14px;
-      font-size:15px;font-weight:700;text-decoration:none;
-      transition:transform .2s,box-shadow .2s;
-      box-shadow:0 4px 24px rgba(255,255,255,.15);
-    }
-    .btn-gplay:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(255,255,255,.22)}
-    .btn-gplay svg{width:20px;height:20px;flex-shrink:0}
-    .hero-note{font-size:12px;color:var(--muted2)}
+/* sections */
+.sec{padding:clamp(72px,9vw,128px) 0;border-top:1px solid var(--line)}
+.h2{font-size:clamp(32px,4.2vw,54px);line-height:1.04;max-width:18ch}
+.sec-lead{color:var(--mute);font-size:18px;max-width:56ch;margin-top:18px}
 
-    /* ── Phone mockup ──────────────────────────────── */
-    .phone-wrap{
-      display:flex;flex-direction:column;align-items:center;gap:16px;
-      flex-shrink:0;
-    }
-    .phone-frame{
-      width:270px;
-      border-radius:46px;
-      border:7px solid rgba(255,255,255,.12);
-      box-shadow:
-        0 0 0 1px rgba(255,255,255,.06),
-        0 50px 100px rgba(0,0,0,.6),
-        0 0 80px rgba(139,92,246,.18),
-        inset 0 0 0 1px rgba(255,255,255,.04);
-      background:#050208;
-      position:relative;
-      overflow:hidden;
-      animation:phone-float 5s ease-in-out infinite;
-    }
-    .phone-notch{display:none}
-    .phone-screen{position:relative;padding-top:0;aspect-ratio:9/16;overflow:hidden}
-    .phone-screen img{
-      width:100%;height:100%;display:block;
-      object-fit:cover;object-position:top center;
-      transition:opacity .45s ease;
-    }
-    .phone-screen img.hidden{opacity:0;position:absolute;top:0;left:0;width:100%;height:100%}
-    .phone-dots{display:flex;gap:6px;justify-content:center}
-    .phone-dot{
-      width:6px;height:6px;border-radius:50%;
-      background:rgba(255,255,255,.25);
-      cursor:pointer;transition:background .2s,transform .2s;
-    }
-    .phone-dot.active{background:var(--purple);transform:scale(1.3)}
-    @keyframes phone-float{
-      0%,100%{transform:translateY(0) rotate(-0.8deg)}
-      50%{transform:translateY(-14px) rotate(0.8deg)}
-    }
+/* rate board */
+.ways{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,5vw,72px);align-items:start;margin-top:56px}
+.board{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr auto;gap:6px 32px;padding:26px 0;border-bottom:1px dashed rgba(244,238,250,.2)}
+.row h3{font-size:24px;line-height:1.2}
+.row p{color:var(--mute);margin-top:6px;max-width:46ch}
+.val{grid-column:2;grid-row:1 / span 2;text-align:right;align-self:center}
+.val b{display:block;font:700 clamp(30px,3.4vw,44px)/1 var(--disp);color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
+.val small{display:block;color:var(--dim);font-size:14px;margin-top:8px;max-width:22ch;margin-left:auto;line-height:1.4}
+.soon{color:var(--dim);font-size:15px;margin-top:22px}
+.phones{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:16px;position:sticky;top:100px}
+.phones .ph:nth-child(2){margin-top:72px}
+.ph{margin:0}
+.ph-frame{background:#1b1129;border-radius:30px;padding:8px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.5)}
+.ph-frame img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:23px;background:#2a103f}
+.ph figcaption{color:var(--dim);font-size:14px;line-height:1.45;margin-top:14px}
+@media (max-width:900px){
+  .ways{grid-template-columns:1fr}
+  .phones{position:static;max-width:520px}
+}
+@media (max-width:560px){
+  .row{grid-template-columns:1fr}
+  .val{grid-column:1;grid-row:auto;text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:10px}
+  .val small{margin:0;max-width:none}
+  .phones{gap:12px}
+  .phones .ph:nth-child(2){margin-top:40px}
+  .ph-frame{border-radius:22px;padding:6px}
+  .ph-frame img{border-radius:17px}
+}
 
-    /* ── Section ───────────────────────────────────── */
-    .section{max-width:1080px;margin:0 auto;padding:88px 24px}
-    .section-label{
-      font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;
-      color:var(--purple);margin-bottom:14px;
-    }
-    .section-title{
-      font-size:clamp(26px,3.8vw,42px);font-weight:900;
-      letter-spacing:-.8px;line-height:1.12;margin-bottom:14px;
-    }
-    .section-desc{font-size:16px;color:var(--muted);line-height:1.7;max-width:520px;margin-bottom:52px}
+/* streak */
+.streak{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(32px,5vw,72px);align-items:center}
+.chart{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(6px,1.2vw,14px);align-items:end;height:clamp(230px,26vw,320px);margin-top:48px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.chart li{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;text-align:center;min-width:0}
+.chart .v{font:700 clamp(14px,1.6vw,20px)/1 var(--disp);color:var(--gold);margin-bottom:8px}
+.bar{height:var(--h);--c:8px;clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,0 100%,0 var(--c));background:linear-gradient(180deg,var(--magenta),var(--indigo))}
+.chart li:last-child .bar{background:linear-gradient(180deg,#FFC93C,#E0067F 70%,#2E2A7E);display:grid;place-items:center}
+.bar svg{width:min(60%,34px);height:auto}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(6px,1.2vw,14px);margin-top:10px;text-align:center;color:var(--dim);font-size:clamp(12px,1.2vw,14px)}
+.box-note{margin-top:22px;color:var(--mute)}
+.box-note b{color:var(--gold);font-family:var(--disp);font-size:20px}
+.streak .ph{max-width:300px;justify-self:center}
+@media (max-width:900px){.streak{grid-template-columns:1fr}.streak .ph{max-width:260px;justify-self:center}}
 
-    /* ── Stats glass row ───────────────────────────── */
-    .stats-row{
-      display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
-      border-radius:24px;overflow:hidden;
-      background:var(--card-border);
-    }
-    .stat-item{
-      padding:40px 32px;
-      background:var(--glass);
-      backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-      border:1px solid var(--glass-border);
-      transition:background .25s;
-      position:relative;overflow:hidden;
-    }
-    .stat-item::before{
-      content:'';position:absolute;inset:0;
-      background:linear-gradient(135deg,var(--purple-dim),transparent 60%);
-      opacity:0;transition:opacity .25s;pointer-events:none;
-    }
-    .stat-item:hover{background:rgba(255,255,255,.08)}
-    .stat-item:hover::before{opacity:1}
-    .stat-num{
-      font-size:42px;font-weight:900;letter-spacing:-1px;line-height:1;margin-bottom:8px;
-    }
-    .stat-num.purple{color:var(--purple)}
-    .stat-num.gold{
-      background:linear-gradient(135deg,var(--gold),#FFA500);
-      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-    }
-    .stat-num.email-icon{font-size:34px;-webkit-text-fill-color:var(--green)}
-    .stat-desc{font-size:14px;color:var(--muted);font-weight:500;line-height:1.5}
+/* redeem ticket */
+.ticket{display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px;background:var(--plum2);position:relative}
+.stub{position:relative;padding:clamp(26px,3vw,40px)}
+.stub + .stub{border-left:2px dashed rgba(244,238,250,.22)}
+.stub + .stub::before,.stub + .stub::after{content:'';position:absolute;left:-13px;width:24px;height:24px;border-radius:50%;background:var(--night)}
+.stub + .stub::before{top:-12px}.stub + .stub::after{bottom:-12px}
+.num{font:700 15px/1 var(--disp);color:var(--pink);margin-bottom:18px;display:inline-flex;align-items:center;gap:10px}
+.num::before{content:'';width:28px;height:2px;background:var(--pink)}
+.stub h3{font-size:24px;line-height:1.2}
+.stub p{color:var(--mute);margin-top:10px}
+.brands{color:var(--dim);font-size:15px;max-width:80ch;margin-top:28px}
+@media (max-width:860px){
+  .ticket{grid-template-columns:1fr}
+  .stub + .stub{border-left:0;border-top:2px dashed rgba(244,238,250,.22)}
+  .stub + .stub::before{top:-13px;left:-12px}.stub + .stub::after{top:-13px;bottom:auto;left:auto;right:-12px}
+}
 
-    /* ── Timeline ──────────────────────────────────── */
-    .timeline{position:relative;padding-left:80px}
-    .timeline::before{
-      content:'';position:absolute;left:28px;top:28px;
-      width:2px;bottom:0;
-      background:linear-gradient(to bottom,var(--purple),var(--pink),transparent);
-    }
-    .tl-item{
-      position:relative;margin-bottom:56px;
-      opacity:1;
-    }
-    .tl-item:last-child{margin-bottom:0}
-    .tl-dot{
-      position:absolute;left:-80px;top:0;
-      width:56px;height:56px;border-radius:50%;
-      background:var(--glass);
-      border:2px solid var(--purple-border);
-      backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-      display:flex;align-items:center;justify-content:center;
-      font-size:24px;
-      box-shadow:0 0 24px rgba(139,92,246,.2);
-    }
-    .tl-num{
-      position:absolute;left:-80px;top:-8px;right:auto;
-      width:22px;height:22px;border-radius:50%;
-      background:linear-gradient(135deg,var(--purple),var(--pink));
-      display:flex;align-items:center;justify-content:center;
-      font-size:10px;font-weight:900;color:#fff;
-      box-shadow:0 0 12px rgba(139,92,246,.4);
-    }
-    .tl-body{
-      background:var(--glass);border:1px solid var(--glass-border);
-      backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-      border-radius:20px;padding:28px 32px;
-      transition:border-color .25s,box-shadow .25s;
-    }
-    .tl-body:hover{border-color:var(--purple-border);box-shadow:0 0 32px rgba(139,92,246,.1)}
-    .tl-body h3{font-size:17px;font-weight:800;margin-bottom:8px}
-    .tl-body p{font-size:14px;color:var(--muted);line-height:1.65}
+/* fine print */
+.fp{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,5vw,72px);align-items:start}
+.fp .h2{position:sticky;top:110px}
+.fp ul{border-top:1px solid var(--line)}
+.fp li{font:500 clamp(20px,2.1vw,27px)/1.35 var(--disp);padding:24px 0 24px 34px;border-bottom:1px solid var(--line);position:relative}
+.fp li::before{content:'';position:absolute;left:0;top:36px;width:16px;height:6px;background:var(--pink);clip-path:polygon(3px 0,calc(100% - 3px) 0,100% 50%,calc(100% - 3px) 100%,3px 100%,0 50%)}
+@media (max-width:860px){.fp{grid-template-columns:1fr}.fp .h2{position:static}.fp li::before{top:33px}}
 
-    /* ── Bento grid ────────────────────────────────── */
-    .earn-bento{
-      display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
-    }
-    .bento-card{
-      background:var(--glass);border:1px solid var(--glass-border);
-      backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-      border-radius:24px;padding:28px 24px;
-      position:relative;overflow:hidden;
-      transition:border-color .25s,transform .25s,box-shadow .25s;
-      cursor:default;
-    }
-    .bento-card::after{
-      content:'';position:absolute;inset:0;border-radius:inherit;
-      background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(139,92,246,.09),transparent 60%);
-      opacity:0;transition:opacity .3s;pointer-events:none;
-    }
-    .bento-card:hover{border-color:var(--purple-border);transform:translateY(-3px);box-shadow:0 16px 48px rgba(0,0,0,.3)}
-    .bento-card:hover::after{opacity:1}
-    .bento-card .accent-line{
-      position:absolute;top:0;left:0;right:0;height:2px;border-radius:24px 24px 0 0;
-      background:var(--accent,linear-gradient(90deg,var(--purple),var(--pink)));
-      opacity:0;transition:opacity .25s;
-    }
-    .bento-card:hover .accent-line{opacity:1}
-    .bento-icon{
-      width:50px;height:50px;border-radius:14px;
-      display:flex;align-items:center;justify-content:center;
-      font-size:22px;margin-bottom:16px;
-      border:1px solid var(--glass-border);
-      background:rgba(255,255,255,.04);
-    }
-    .bento-card h3{font-size:16px;font-weight:800;margin-bottom:8px}
-    .bento-card p{font-size:13px;color:var(--muted);line-height:1.6}
-    .bento-tag{
-      display:inline-block;margin-top:14px;
-      font-size:11px;font-weight:700;padding:3px 10px;border-radius:100px;
-    }
-    .tag-purple{background:var(--purple-dim);color:var(--purple);border:1px solid var(--purple-border)}
-    .tag-gold{background:rgba(245,200,66,.12);color:var(--gold);border:1px solid rgba(245,200,66,.25)}
-    .tag-green{background:rgba(34,245,160,.1);color:var(--green);border:1px solid rgba(34,245,160,.22)}
-    /* Spans */
-    .card-saatlik{grid-column:span 2}
-    .card-seri{grid-column:span 2}
-    .card-davet{
-      grid-column:span 3;
-      display:flex;align-items:center;gap:32px;
-      padding:32px 36px;
-    }
-    .card-davet .bento-icon{flex-shrink:0;width:60px;height:60px;font-size:28px;margin-bottom:0}
-    .card-davet .davet-body{flex:1}
-    .card-davet .bento-tag{margin-top:10px}
+/* faq */
+.faq{max-width:880px;margin-top:48px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 4px;min-height:44px;font:600 clamp(18px,1.8vw,21px)/1.3 var(--disp)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pl{flex:none;width:22px;height:22px;position:relative;transition:transform .2s ease}
+.faq summary .pl::before,.faq summary .pl::after{content:'';position:absolute;left:0;top:10px;width:22px;height:2px;background:var(--pink)}
+.faq summary .pl::after{transform:rotate(90deg)}
+.faq details[open] .pl{transform:rotate(45deg)}
+.faq .a{color:var(--mute);padding:0 4px 24px;max-width:70ch}
+.faq .a a{color:var(--pink)}
 
-    /* ── Disclaimer ────────────────────────────────── */
-    .disclaimer-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-    .disc-card{
-      background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);
-      border-radius:20px;padding:24px;
-      display:flex;gap:16px;align-items:flex-start;
-    }
-    .disc-icon{font-size:20px;flex-shrink:0;margin-top:2px}
-    .disc-card p{font-size:13px;color:var(--muted);line-height:1.65}
-    .disc-card strong{color:var(--text)}
-    .disc-card a{color:var(--purple);text-decoration:none}
-    .disc-card a:hover{text-decoration:underline}
+/* final cta */
+.final{padding:clamp(72px,9vw,120px) 0}
+.final-box{--c:28px;background:var(--brand);padding:clamp(40px,6vw,80px) clamp(24px,5vw,72px);display:grid;grid-template-columns:auto 1fr auto;gap:clamp(24px,4vw,56px);align-items:center}
+.final-box .bigp{width:clamp(56px,7vw,92px);height:auto}
+.final-box h2{font-size:clamp(30px,3.6vw,48px);line-height:1.05;max-width:20ch}
+.final-box p{color:#fff;margin-top:12px}
+.final-box .btn{margin-top:28px}
+.final-qr{text-align:center;color:#fff;font-size:14px;max-width:150px;line-height:1.4}
+.final-qr img{width:132px;height:132px;background:#fff;padding:8px;border-radius:8px;margin:0 auto 10px}
+@media (max-width:860px){.final-box{grid-template-columns:1fr}.final-qr{display:none}}
 
-    /* ── CTA ───────────────────────────────────────── */
-    .cta-wrap{padding:0 24px 100px;max-width:1080px;margin:0 auto}
-    .cta-box{
-      border-radius:32px;padding:80px 48px;text-align:center;
-      background:linear-gradient(135deg,rgba(139,92,246,.18) 0%,rgba(8,4,15,1) 50%,rgba(233,30,156,.12) 100%);
-      border:1px solid var(--purple-border);
-      position:relative;overflow:hidden;
-    }
-    .cta-glow{
-      position:absolute;border-radius:50%;pointer-events:none;
-      width:600px;height:600px;top:-240px;left:50%;transform:translateX(-50%);
-      background:radial-gradient(circle,rgba(139,92,246,.14) 0%,transparent 65%);
-    }
-    .cta-box .logo-mark{
-      width:76px;height:76px;border-radius:22px;object-fit:cover;
-      margin:0 auto 24px;display:block;
-      box-shadow:0 0 50px rgba(139,92,246,.4);
-    }
-    .cta-box h2{
-      font-size:clamp(28px,5vw,50px);font-weight:900;letter-spacing:-1px;margin-bottom:14px;
-    }
-    .cta-box .cta-desc{
-      font-size:17px;color:var(--muted);max-width:480px;margin:0 auto 36px;line-height:1.65;
-    }
+/* footer */
+footer{border-top:1px solid var(--line);padding:48px 0 56px;color:var(--dim);font-size:14px}
+.ft-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+.ft-links{display:flex;flex-wrap:wrap;gap:4px 8px}
+.ft-links a{color:var(--mute);text-decoration:none;padding:12px 8px;display:inline-block}
+.ft-links a:hover{color:var(--ink);text-decoration:underline}
+footer .brand{color:var(--ink)}
+.legal{margin-top:24px;max-width:96ch;line-height:1.6}
+.copy{margin-top:16px}
 
-    /* ── Footer ────────────────────────────────────── */
-    footer{border-top:1px solid rgba(255,255,255,.06);padding:36px 32px}
-    .footer-inner{
-      max-width:1080px;margin:0 auto;
-      display:flex;align-items:center;justify-content:space-between;
-      flex-wrap:wrap;gap:16px;
-    }
-    .footer-logo{display:flex;align-items:center;gap:9px}
-    .footer-logo img{width:26px;height:26px;border-radius:7px;object-fit:cover}
-    .footer-logo span{font-weight:800;font-size:15px;color:var(--muted)}
-    .footer-links{display:flex;gap:24px;flex-wrap:wrap}
-    .footer-links a{color:var(--muted2);font-size:13px;text-decoration:none;transition:color .18s}
-    .footer-links a:hover{color:var(--text)}
-    .footer-copy{font-size:12px;color:var(--muted2)}
-
-    /* ── Lang system ───────────────────────────────── */
-    [data-l]{display:none}[data-l].active{display:inline}
-    .tb[data-l]{display:none}.tb[data-l].active{display:block}
-
-    /* ── Scroll reveals ────────────────────────────── */
-    .fade-up{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
-    .fade-up.visible{opacity:1;transform:translateY(0)}
-    .fade-in{opacity:0;transition:opacity .7s ease}
-    .fade-in.visible{opacity:1}
-
-    /* ── Responsive ────────────────────────────────── */
-    @media(max-width:1024px){
-      .hero-layout{grid-template-columns:1fr;text-align:center}
-      .hero h1{letter-spacing:-1.5px}
-      .earn-pills{justify-content:center}
-      .hero-actions{justify-content:center}
-      .hero-note{text-align:center}
-      .phone-wrap{margin-top:48px}
-      .phone-frame{width:220px}
-    }
-    @media(max-width:768px){
-      nav{padding:0 16px}
-      .nav-links{display:none}
-      .stats-row{grid-template-columns:1fr}
-      .timeline{padding-left:64px}
-      .timeline::before{left:20px}
-      .tl-dot{left:-64px;width:44px;height:44px}
-      .tl-num{left:-64px}
-      .earn-bento{grid-template-columns:1fr}
-      .card-saatlik,.card-seri,.card-davet{grid-column:span 1}
-      .card-davet{flex-direction:column;gap:16px}
-      .disclaimer-grid{grid-template-columns:1fr}
-      .cta-box{padding:52px 24px}
-      .footer-inner{flex-direction:column;align-items:flex-start}
-    }
-    @media(max-width:480px){
-      .nav-dl span{display:none}
-      .phone-frame{width:200px;border-radius:38px}
-      .hero h1{letter-spacing:-1px}
-    }
-
-    /* ── Space Grotesk headings ───────────────────── */
-    h1,h2,h3,.stat-num{font-family:'Space Grotesk','Inter',system-ui,sans-serif}
-
-    /* ── QR card (hero, desktop) ───────────────────── */
-    .hero-qr{display:none;flex-direction:column;align-items:flex-start;gap:8px;margin-top:24px}
-    .qr-frame{background:#fff;border-radius:14px;padding:10px;width:108px;height:108px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(139,92,246,.2)}
-    .qr-frame img{width:88px;height:88px;display:block}
-    .qr-caption{font-size:11px;color:var(--muted);line-height:1.6;max-width:108px}
-    @media(min-width:900px){.hero-qr{display:flex}}
-
-    /* ── Earn sticky layout ────────────────────────── */
-    .earn-scroll-wrap{display:grid;grid-template-columns:1fr 268px;gap:52px;align-items:start}
-    .earn-sticky-side{position:sticky;top:88px}
-    .earn-sticky-phone{
-      border-radius:44px;border:7px solid rgba(255,255,255,.12);
-      box-shadow:0 0 0 1px rgba(255,255,255,.06),0 40px 80px rgba(0,0,0,.55),0 0 70px rgba(139,92,246,.18),inset 0 0 0 1px rgba(255,255,255,.04);
-      background:#050208;overflow:hidden;position:relative;
-      aspect-ratio:9/16;
-    }
-    .earn-sticky-phone img{width:100%;height:100%;display:block;object-fit:cover;object-position:top center;transition:opacity .4s}
-    .earn-feature-card{
-      background:var(--glass);border:1px solid var(--glass-border);
-      backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-      border-radius:24px;padding:28px 24px;margin-bottom:20px;
-      position:relative;overflow:hidden;
-      transition:border-color .25s,box-shadow .25s;
-    }
-    .earn-feature-card:last-child{margin-bottom:0}
-    .earn-feature-card::after{
-      content:'';position:absolute;inset:0;border-radius:inherit;
-      background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(139,92,246,.09),transparent 60%);
-      opacity:0;transition:opacity .3s;pointer-events:none;
-    }
-    .earn-feature-card:hover::after{opacity:1}
-    .earn-feature-card.is-active{border-color:var(--purple-border);box-shadow:0 0 36px rgba(139,92,246,.14)}
-    .earn-feature-card .accent-line{position:absolute;top:0;left:0;right:0;height:2px;border-radius:24px 24px 0 0;background:var(--accent,linear-gradient(90deg,var(--purple),var(--pink)));opacity:0;transition:opacity .25s}
-    .earn-feature-card:hover .accent-line,.earn-feature-card.is-active .accent-line{opacity:1}
-    .earn-feat-icon{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px;border:1px solid var(--glass-border);background:rgba(255,255,255,.04)}
-    .earn-feature-card h3{font-size:16px;font-weight:800;margin-bottom:8px}
-    .earn-feature-card p{font-size:13px;color:var(--muted);line-height:1.6}
-    .earn-feat-mobile-img{display:none;margin-top:16px;border-radius:16px;overflow:hidden;max-width:180px;box-shadow:0 8px 28px rgba(0,0,0,.4)}
-    .earn-feat-mobile-img img{width:100%;height:auto;display:block}
-    @media(max-width:900px){
-      .earn-scroll-wrap{grid-template-columns:1fr}
-      .earn-sticky-side{display:none}
-      .earn-feat-mobile-img{display:block}
-    }
-
-    /* ── Mobile download bar ───────────────────────── */
-    #mobile-dl-bar{
-      display:none;position:fixed;bottom:0;left:0;right:0;z-index:300;
-      padding:12px 20px;padding-bottom:calc(12px + env(safe-area-inset-bottom));
-      background:rgba(8,4,15,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-      border-top:1px solid rgba(255,255,255,.08);
-      transform:translateY(0);transition:transform .3s ease;
-    }
-    #mobile-dl-bar.bar-hidden{transform:translateY(calc(100% + 2px))}
-    #mobile-dl-bar a{
-      display:flex;align-items:center;justify-content:center;gap:10px;
-      background:linear-gradient(135deg,var(--purple),var(--pink));
-      color:#fff;text-decoration:none;padding:14px;border-radius:14px;
-      font-size:15px;font-weight:700;box-shadow:0 4px 20px rgba(139,92,246,.4);
-    }
-    @media(max-width:900px){#mobile-dl-bar{display:block}body{padding-bottom:80px}}
-
-    /* ── FAQ accordion ─────────────────────────────── */
-    .faq-list{display:flex;flex-direction:column;gap:10px}
-    .faq-item{
-      background:var(--glass);border:1px solid var(--glass-border);
-      backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-      border-radius:18px;overflow:hidden;
-      transition:border-color .22s;
-    }
-    .faq-item[open]{border-color:var(--purple-border)}
-    .faq-q{
-      padding:20px 24px;font-size:15px;font-weight:700;cursor:pointer;
-      list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;
-      user-select:none;-webkit-user-select:none;
-      transition:color .18s;
-    }
-    .faq-q::-webkit-details-marker{display:none}
-    .faq-q::after{
-      content:'+';font-size:20px;line-height:1;color:var(--purple);
-      flex-shrink:0;transition:transform .22s;
-    }
-    .faq-item[open] .faq-q::after{transform:rotate(45deg)}
-    .faq-item[open] .faq-q{color:var(--purple)}
-    .faq-a{
-      padding:0 24px 20px;font-size:14px;color:var(--muted);line-height:1.7;
-    }
-    .faq-a a{color:var(--purple);text-decoration:none}
-    .faq-a a:hover{text-decoration:underline}
-    @media(prefers-reduced-motion:no-preference){
-      .faq-item[open] .faq-a{animation:faq-open .2s ease}
-      @keyframes faq-open{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-    }
-
-    /* ── Reduced motion ────────────────────────────── */
-    @media(prefers-reduced-motion:reduce){
-      .aurora-blob,.phone-frame,.fade-up,.fade-in{animation:none!important;transition:none!important}
-      .fade-up,.fade-in{opacity:1!important;transform:none!important}
-      .bento-card{transition:none!important}
-    }
-  </style>
+/* mobile bar */
+.mbar{display:none}
+@media (max-width:760px){
+  .mbar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:150;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(8,4,15,.94);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s ease}
+  .mbar.show{transform:none}
+  .mbar .btn{width:100%}
+  body{padding-bottom:80px}
+}
+.js .sb-fallback{display:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .btn:hover{transform:none}
+}
+</style>
 </head>
 <body>
+<a class="skip" href="#main" data-i="skip">İçeriğe geç</a>
 
-<!-- Aurora -->
-<div class="aurora" aria-hidden="true">
-  <div class="aurora-blob aurora-1"></div>
-  <div class="aurora-blob aurora-2"></div>
-  <div class="aurora-blob aurora-3"></div>
-</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="segfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7AC4"/><stop offset="1" stop-color="#E0067F"/></linearGradient>
+    <symbol id="p" viewBox="0 0 44 64"><path fill="#fff" d="M1.5 0H42.5L36.5 6H7.5ZM44 1.5V34.5L38 28.5V7.5ZM6 30H36.5L42.5 36H6ZM0 1.5L6 7.5V64H0Z"/></symbol>
+  </defs>
+</svg>
 
-<!-- NAV -->
-<nav id="nav">
-  <a href="/" class="nav-logo">
-    <img src="/logo.jpg" alt="Phyward"/>
-    <span>Phyward</span>
-  </a>
-  <div class="nav-links">
-    <a href="#earn" data-l="tr" class="active">Nasıl Kazanılır</a>
-    <a href="#earn" data-l="en">How to Earn</a>
-    <a href="#earn" data-l="es">Cómo Ganar</a>
-    <a href="#download" data-l="tr" class="active">İndir</a>
-    <a href="#download" data-l="en">Download</a>
-    <a href="#download" data-l="es">Descargar</a>
-    <a href="#faq" data-l="tr" class="active">SSS</a>
-    <a href="#faq" data-l="en">FAQ</a>
-    <a href="#faq" data-l="es">Preguntas</a>
-  </div>
-  <div class="nav-right">
-    <div class="lang-btns">
-      <button class="lang-btn active" onclick="setLang('tr',this)">TR</button>
-      <button class="lang-btn" onclick="setLang('en',this)">EN</button>
-      <button class="lang-btn" onclick="setLang('es',this)">ES</button>
-    </div>
-    <a href="https://play.google.com/store/apps/details?id=com.phyward" class="nav-dl" target="_blank" rel="noopener">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76c.3.17.64.24.98.21l13.1-13.1-2.83-2.83L3.18 23.76zm16.7-13.07l-2.6-1.5-3.17 3.17 3.17 3.16 2.62-1.51c.75-.43.75-1.47-.02-1.9zm-19.78-9.55C.04 1.33 0 1.54 0 1.77v20.46c0 .23.04.44.1.63L13.5 9.46zm3.08-.9L16.4 7.4l-2.83 2.83L.9.08c.44-.06.9.04 1.28.26z"/></svg>
-      <span data-l="tr" class="active">İndir</span>
-      <span data-l="en">Download</span>
-      <span data-l="es">Descargar</span>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Phyward">
+      <span class="pmark"><svg viewBox="0 0 44 64" aria-hidden="true"><use href="#p"/></svg></span>
+      <span>Phyward</span>
     </a>
+    <nav class="nav-links" aria-label="Ana menü" data-ia="navAria">
+      <a href="#yollar" data-i="n1">Phy nereden gelir</a>
+      <a href="#magaza" data-i="n2">Hediye kartı</a>
+      <a href="#sss" data-i="n3">SSS</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Dil seçimi" data-ia="langAria">
+      <button type="button" data-lang="tr" aria-pressed="true" lang="tr" aria-label="Türkçe">TR</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
+      <button type="button" data-lang="es" aria-pressed="false" lang="es" aria-label="Español">ES</button>
+    </div>
+    <a class="btn btn-mag" href="https://play.google.com/store/apps/details?id=com.phyward" target="_blank" rel="noopener" data-i="navCta">Uygulamayı indir</a>
   </div>
-</nav>
+</header>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-layout">
-    <!-- Text side -->
-    <div class="hero-text">
-      <div class="hero-pill">
-        <div class="dot">⚡</div>
-        <span data-l="tr" class="active">Android için ücretsiz · 18+</span>
-        <span data-l="en">Free for Android · 18+</span>
-        <span data-l="es">Gratis para Android · +18</span>
-      </div>
-      <h1>
-        <span data-l="tr" class="active">Zamanını<br/><span class="grad">Ödüle Dönüştür</span></span>
-        <span data-l="en">Turn Time Into<br/><span class="grad">Real Rewards</span></span>
-        <span data-l="es">Convierte Tu Tiempo<br/>en <span class="grad">Recompensas</span></span>
-      </h1>
-      <p class="hero-desc">
-        <span data-l="tr" class="active">Her saat ücretsiz Phy kazan. Reklam izle, trivia çöz, günlük serini koru — ödüllerini hediye kartına dönüştür.</span>
-        <span data-l="en">Earn free Phy every hour. Watch ads, solve trivia, keep your daily streak — redeem for gift cards.</span>
-        <span data-l="es">Gana Phy gratis cada hora. Mira anuncios, resuelve trivias, mantén tu racha — canjea por tarjetas regalo.</span>
-      </p>
-      <div class="earn-pills">
-        <div class="earn-pill">
-          <span class="ep-dot" style="background:var(--purple)"></span>
-          <span data-l="tr" class="active">Saatlik Bonus</span><span data-l="en">Hourly Bonus</span><span data-l="es">Bono Hora</span>
-          <span class="ep-val">+50 Phy</span>
-        </div>
-        <div class="earn-pill">
-          <span class="ep-dot" style="background:var(--gold)"></span>
-          <span data-l="tr" class="active">Reklam İzle</span><span data-l="en">Watch Ads</span><span data-l="es">Ver Anuncio</span>
-          <span class="ep-val">+100 Phy</span>
-        </div>
-        <div class="earn-pill">
-          <span class="ep-dot" style="background:var(--green)"></span>
-          <span data-l="tr" class="active">Trivia</span><span data-l="en">Trivia</span><span data-l="es">Trivia</span>
-          <span class="ep-val">+15 Phy</span>
-        </div>
-        <div class="earn-pill">
-          <span class="ep-dot" style="background:#F97316"></span>
-          <span data-l="tr" class="active">Günlük Seri</span><span data-l="en">Daily Streak</span><span data-l="es">Racha</span>
-          <span class="ep-val">
-            <span data-l="tr" class="active">500–3.000 Phy</span>
-            <span data-l="en">500–3,000 Phy</span>
-            <span data-l="es">500–3.000 Phy</span>
-          </span>
-        </div>
-      </div>
-      <div class="hero-actions">
-        <a href="https://play.google.com/store/apps/details?id=com.phyward" class="btn-gplay" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="#000"><path d="M3.18 23.76c.3.17.64.24.98.21l13.1-13.1-2.83-2.83L3.18 23.76zm16.7-13.07l-2.6-1.5-3.17 3.17 3.17 3.16 2.62-1.51c.75-.43.75-1.47-.02-1.9zm-19.78-9.55C.04 1.33 0 1.54 0 1.77v20.46c0 .23.04.44.1.63L13.5 9.46zm3.08-.9L16.4 7.4l-2.83 2.83L.9.08c.44-.06.9.04 1.28.26z"/></svg>
-          <span data-l="tr" class="active">Google Play'den İndir</span>
-          <span data-l="en">Get it on Google Play</span>
-          <span data-l="es">Descargar en Google Play</span>
+<main id="main">
+<section class="hero" id="top" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <h1 id="h1" data-i="h1">Boş dakikaları puana, puanı hediye kartına çevir.</h1>
+      <p class="lead" data-i="lead">Phyward bir Android ödül uygulaması. Trivia sorularını çöz, saatlik ödülünü al, günlük serini sürdür. Topladığın Phy puanıyla uygulamadaki Mağaza’dan dijital hediye kartı talep et.</p>
+      <div class="cta-row">
+        <a class="btn" id="heroCta" href="https://play.google.com/store/apps/details?id=com.phyward" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+          <span data-i="cta">Google Play’den indir</span>
         </a>
+        <div class="qr">
+          <img src="img/play-qr.svg" width="84" height="84" alt="Phyward’ın Google Play sayfasına giden QR kod" data-ialt="qrAlt">
+          <span data-i="qrCap">Bilgisayardaysan telefonunun kamerasıyla okut.</span>
+        </div>
       </div>
-      <p class="hero-note">
-        <span data-l="tr" class="active">Android 7.0+ · Tamamen ücretsiz · 18+</span>
-        <span data-l="en">Android 7.0+ · Completely free · 18+ only</span>
-        <span data-l="es">Android 7.0+ · Gratis · Solo +18</span>
-      </p>
-      <div class="hero-qr">
-        <div class="qr-frame"><img src="/img/play-qr.svg" alt="Google Play QR kodu" width="88" height="88"/></div>
-        <p class="qr-caption">
-          <span data-l="tr" class="active">Telefonunla okut</span>
-          <span data-l="en">Scan with your phone</span>
-          <span data-l="es">Escanea con tu teléfono</span>
-        </p>
-      </div>
+      <p class="kicker kicker-low" data-i="kicker">Android için ücretsiz. <b>18 yaş ve üzeri.</b></p>
+      <p class="fine" data-i="heroFine">Phy, uygulama içi bir puandır; parasal değeri yoktur.</p>
     </div>
 
-    <!-- Phone mockup -->
-    <div class="phone-wrap">
-      <div class="phone-frame" role="img" aria-label="Phyward app screenshots">
-        <div class="phone-notch" aria-hidden="true"></div>
-        <div class="phone-screen">
-          <img id="phone-img" src="/img/tr-1.webp" alt="Phyward uygulaması ekran görüntüsü" loading="eager"/>
+    <div class="sb-wrap">
+      <div class="sb chamf" role="group" aria-label="Phy ödül göstergesi" data-ia="sbAria">
+        <span class="sb-screw" style="left:9px;top:9px" aria-hidden="true"></span><span class="sb-screw" style="right:9px;top:9px" aria-hidden="true"></span><span class="sb-screw" style="left:9px;bottom:9px" aria-hidden="true"></span><span class="sb-screw" style="right:9px;bottom:9px" aria-hidden="true"></span>
+        <div class="sb-screen chamf">
+          <div class="sb-digits" id="sbDigits" aria-hidden="true"><span class="sb-unit">Phy</span></div>
+          <p class="sb-fallback">50 Phy</p>
+          <p class="sb-cap" id="sbCap"><strong>Saatlik ödül</strong> <span>Saatte bir alınır</span></p>
         </div>
-      </div>
-      <div class="phone-dots" role="tablist" aria-label="Ekranlar">
-        <button class="phone-dot active" onclick="goSlide(0)" aria-label="Ekran 1"></button>
-        <button class="phone-dot" onclick="goSlide(1)" aria-label="Ekran 2"></button>
-        <button class="phone-dot" onclick="goSlide(2)" aria-label="Ekran 3"></button>
-        <button class="phone-dot" onclick="goSlide(3)" aria-label="Ekran 4"></button>
-        <button class="phone-dot" onclick="goSlide(4)" aria-label="Ekran 5"></button>
-        <button class="phone-dot" onclick="goSlide(5)" aria-label="Ekran 6"></button>
+        <div class="sb-ctrl">
+          <button type="button" class="opt" data-v="50" aria-pressed="true"><span data-i="sb1b">Saatlik</span><span class="x" data-i="sb1l">Saatlik ödül</span><span class="x" data-i="sb1n">Saatte bir alınır</span></button>
+          <button type="button" class="opt" data-v="15" aria-pressed="false"><span data-i="sb2b">Trivia</span><span class="x" data-i="sb2l">Doğru cevap</span><span class="x" data-i="sb2n">Günde en fazla 60</span></button>
+          <button type="button" class="opt" data-v="100" aria-pressed="false"><span data-i="sb3b">Reklam</span><span class="x" data-i="sb3l">Ödüllü reklam</span><span class="x" data-i="sb3n">İsteğe bağlı, günde en fazla 15</span></button>
+          <button type="button" class="opt" data-v="500" aria-pressed="false"><span data-i="sb4b">Seri</span><span class="x" data-i="sb4l">Serinin 7. günü</span><span class="x" data-i="sb4n">Sürpriz kutu: 500 ile 3.000 Phy arası</span></button>
+          <button type="button" class="opt" data-v="1500" aria-pressed="false"><span data-i="sb5b">Davet</span><span class="x" data-i="sb5l">Arkadaş daveti</span><span class="x" data-i="sb5n">Arkadaşın 500 Phy toplayınca, en fazla 10 davet</span></button>
+          <button type="button" class="pp" id="sbPP" data-paused="0" aria-label="Göstergeyi durdur" data-ia="sbPause">
+            <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg>
+            <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2l10 6-10 6z"/></svg>
+          </button>
+          <span class="x" hidden data-i="sbPlay">Göstergeyi oynat</span>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- STATS -->
-<div style="max-width:1080px;margin:0 auto;padding:0 24px 88px">
-  <div class="stats-row fade-up">
-    <div class="stat-item">
-      <div class="stat-num purple">24/7</div>
-      <div class="stat-desc">
-        <span data-l="tr" class="active">Her saat ödül kazan</span>
-        <span data-l="en">Earn rewards every hour</span>
-        <span data-l="es">Gana recompensas cada hora</span>
+<section class="sec" id="yollar" aria-labelledby="h-ways">
+  <div class="wrap">
+    <h2 class="h2" id="h-ways" data-i="wH">Phy nereden gelir?</h2>
+    <p class="sec-lead" data-i="wLead">Beş yol var. Her birinin değeri sabit, günlük sınırı açık.</p>
+    <div class="ways">
+      <div>
+        <ul class="board">
+          <li class="row">
+            <h3 data-i="w1t">Saatlik ödül</h3>
+            <p data-i="w1d">Uygulamayı aç, saatlik ödülünü al. Bir saat sonra yenisi hazır.</p>
+            <div class="val"><b>50 Phy</b><small data-i="w1m">saatte bir</small></div>
+          </li>
+          <li class="row">
+            <h3 data-i="w2t">Trivia</h3>
+            <p data-i="w2d">Matematik, genel kültür, spor, teknoloji, coğrafya ve sinema soruları.</p>
+            <div class="val"><b>15 Phy</b><small data-i="w2m">doğru cevap başına, günde en fazla 60</small></div>
+          </li>
+          <li class="row">
+            <h3 data-i="w3t">Ödüllü reklam</h3>
+            <p data-i="w3d">Kısa bir reklam izlemek istersen. Tamamen isteğe bağlı; izlemesen de diğer yollar açık.</p>
+            <div class="val"><b>100 Phy</b><small data-i="w3m">reklam başına, tüm ekranlarda toplam günde en fazla 15</small></div>
+          </li>
+          <li class="row">
+            <h3 data-i="w4t">Günlük seri</h3>
+            <p data-i="w4d">Her gün uygulamaya gir; ödül gün gün büyür, 7. gün sürpriz kutu açılır.</p>
+            <div class="val"><b>50–400 Phy</b><small data-i="w4m">1–6. gün; 7. gün 500 ile 3.000 Phy arası</small></div>
+          </li>
+          <li class="row">
+            <h3 data-i="w5t">Arkadaş daveti</h3>
+            <p data-i="w5d">Davet kodunu paylaş. Davet ettiğin arkadaş uygulamada 500 Phy topladığında ödül senin.</p>
+            <div class="val"><b data-i="w5v">1.500 Phy</b><small data-i="w5m">davet başına, en fazla 10 davet</small></div>
+          </li>
+        </ul>
+        <p class="soon" data-i="soon">Yakında: anketler.</p>
       </div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num gold" id="stat-free" data-target="100">100%</div>
-      <div class="stat-desc">
-        <span data-l="tr" class="active">Tamamen ücretsiz</span>
-        <span data-l="en">Completely free</span>
-        <span data-l="es">Totalmente gratis</span>
-      </div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num email-icon">📱</div>
-      <div class="stat-desc">
-        <span data-l="tr" class="active">Hediye kartı kodun uygulamada görünür</span>
-        <span data-l="en">Gift card codes shown in the app</span>
-        <span data-l="es">Códigos de tarjeta regalo en la app</span>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- HOW IT WORKS -->
-<div class="section" id="how">
-  <div class="section-label">
-    <span data-l="tr" class="active">Nasıl Çalışır?</span>
-    <span data-l="en">How It Works</span>
-    <span data-l="es">¿Cómo Funciona?</span>
-  </div>
-  <h2 class="section-title">
-    <span data-l="tr" class="active">3 Adımda Başla</span>
-    <span data-l="en">Get Started in 3 Steps</span>
-    <span data-l="es">Empieza en 3 Pasos</span>
-  </h2>
-  <p class="section-desc">
-    <span data-l="tr" class="active">Hesap aç, günlük aktivitelerini tamamla, birikimini ödüle dönüştür.</span>
-    <span data-l="en">Create an account, complete daily activities, convert your balance to rewards.</span>
-    <span data-l="es">Crea tu cuenta, completa actividades diarias, convierte tu saldo en premios.</span>
-  </p>
-  <div class="timeline">
-    <div class="tl-item fade-up">
-      <div class="tl-dot">📲</div>
-      <div class="tl-num">1</div>
-      <div class="tl-body">
-        <h3><span data-l="tr" class="active">İndir &amp; Kayıt Ol</span><span data-l="en">Download &amp; Sign Up</span><span data-l="es">Descarga y Regístrate</span></h3>
-        <p><span data-l="tr" class="active">Google Play'den ücretsiz indir, e-posta ile saniyeler içinde hesap oluştur. Kredi kartı veya ücret yok.</span><span data-l="en">Download free from Google Play, create an account with your email in seconds. No credit card or fees.</span><span data-l="es">Descarga gratis desde Google Play, crea una cuenta con tu correo en segundos. Sin tarjeta ni cargos.</span></p>
-      </div>
-    </div>
-    <div class="tl-item fade-up" style="transition-delay:.12s">
-      <div class="tl-dot">💎</div>
-      <div class="tl-num" style="left:-64px">2</div>
-      <div class="tl-body">
-        <h3><span data-l="tr" class="active">Phy Kazan</span><span data-l="en">Earn Phy</span><span data-l="es">Gana Phy</span></h3>
-        <p><span data-l="tr" class="active">Saatlik bonusu al, kısa reklamlar izle, trivia sorularını yanıtla. Her gün giriş yaparak seri bonusu kazan.</span><span data-l="en">Claim hourly bonuses, watch short ads, answer trivia questions. Log in daily to earn streak bonuses.</span><span data-l="es">Reclama bonos horarios, mira anuncios, responde trivias. Entra cada día para ganar bonos de racha.</span></p>
-      </div>
-    </div>
-    <div class="tl-item fade-up" style="transition-delay:.24s">
-      <div class="tl-dot">🎁</div>
-      <div class="tl-num" style="left:-64px">3</div>
-      <div class="tl-body">
-        <h3><span data-l="tr" class="active">Ödülünü Al</span><span data-l="en">Claim Your Reward</span><span data-l="es">Recibe Tu Premio</span></h3>
-        <p><span data-l="tr" class="active">Biriktirdiğin Phy'yi Mağaza'da dijital hediye kartlarına dönüştür. Talebini Siparişlerim ekranından takip et; kodun onaylanınca aynı ekranda görünür.</span><span data-l="en">Turn your Phy into digital gift cards in the Store. Track your request on the My Orders screen; once approved, your code appears there.</span><span data-l="es">Convierte tus Phy en tarjetas regalo digitales en la Tienda. Sigue tu solicitud en Mis Pedidos; cuando se apruebe, tu código aparecerá allí.</span></p>
+      <div class="phones">
+        <figure class="ph">
+          <div class="ph-frame"><img src="img/tr-2.webp" data-shot="2" width="540" height="960" loading="lazy" decoding="async" alt="Trivia ekranı: doğru cevaptan sonra reklamsız 15 Phy ya da reklamla 100 Phy seçeneği" data-ialt="altTrivia"></div>
+          <figcaption data-i="capTrivia">Doğru cevaptan sonra seçim senin: reklamsız 15 Phy ya da isteğe bağlı reklamla 100 Phy.</figcaption>
+        </figure>
+        <figure class="ph">
+          <div class="ph-frame"><img src="img/tr-3.webp" data-shot="3" width="540" height="960" loading="lazy" decoding="async" alt="Saatlik ödül ekranı: +50 Phy ve günlük reklam hakkı" data-ialt="altHourly"></div>
+          <figcaption data-i="capHourly">Saatlik ödül ekranı. Altında o günkü reklam hakkın görünür.</figcaption>
+        </figure>
       </div>
     </div>
   </div>
-</div>
+</section>
 
-<!-- EARN WAYS -->
-<div class="section" id="earn">
-  <div class="section-label">
-    <span data-l="tr" class="active">Kazanma Yolları</span>
-    <span data-l="en">Ways to Earn</span>
-    <span data-l="es">Formas de Ganar</span>
+<section class="sec" id="seri" aria-labelledby="h-streak">
+  <div class="wrap streak">
+    <div>
+      <h2 class="h2" id="h-streak" data-i="sH">Yedi gün, her gün biraz daha fazlası.</h2>
+      <p class="sec-lead" data-i="sLead">Her gün girip günlük ödülünü al. 48 saatten uzun ara verirsen seri 1. güne döner; yedi gün tamamlanınca baştan başlar.</p>
+      <ol class="chart">
+        <li><span class="v">50</span><span class="bar" style="--h:16%"></span><span class="sr-only" data-i="d1s">1. gün: 50 Phy</span></li>
+        <li><span class="v">100</span><span class="bar" style="--h:24%"></span><span class="sr-only" data-i="d2s">2. gün: 100 Phy</span></li>
+        <li><span class="v">150</span><span class="bar" style="--h:32%"></span><span class="sr-only" data-i="d3s">3. gün: 150 Phy</span></li>
+        <li><span class="v">200</span><span class="bar" style="--h:40%"></span><span class="sr-only" data-i="d4s">4. gün: 200 Phy</span></li>
+        <li><span class="v">300</span><span class="bar" style="--h:52%"></span><span class="sr-only" data-i="d5s">5. gün: 300 Phy</span></li>
+        <li><span class="v">400</span><span class="bar" style="--h:64%"></span><span class="sr-only" data-i="d6s">6. gün: 400 Phy</span></li>
+        <li><span class="v">?</span><span class="bar" style="--h:88%"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M5 13h22v15H5zM3 8h26v5H3zM16 8v20M16 8c-2-5-8-5-8-1 0 2 4 2 8 1zm0 0c2-5 8-5 8-1 0 2-4 2-8 1z"/></svg></span><span class="sr-only" data-i="d7s">7. gün: 500 ile 3.000 Phy arası sürpriz kutu</span></li>
+      </ol>
+      <div class="days" aria-hidden="true">
+        <span data-i="d1">1. gün</span><span data-i="d2">2. gün</span><span data-i="d3">3. gün</span><span data-i="d4">4. gün</span><span data-i="d5">5. gün</span><span data-i="d6">6. gün</span><span data-i="d7">7. gün</span>
+      </div>
+      <p class="box-note" data-i="boxNote">7. gün sürpriz kutu: <b>500 ile 3.000 Phy</b> arası.</p>
+    </div>
+    <figure class="ph">
+      <div class="ph-frame"><img src="img/tr-4.webp" data-shot="4" width="540" height="960" loading="lazy" decoding="async" alt="Günlük seri ekranı: yedi günlük ödül kutuları ve mevcut seri" data-ialt="altStreak"></div>
+      <figcaption data-i="capStreak">Seri ekranı hangi günde olduğunu ve sıradaki ödülü gösterir.</figcaption>
+    </figure>
   </div>
-  <h2 class="section-title">
-    <span data-l="tr" class="active">Her Yoldan Ödül</span>
-    <span data-l="en">Earn from Every Direction</span>
-    <span data-l="es">Gana por Todos los Caminos</span>
-  </h2>
-  <p class="section-desc">
-    <span data-l="tr" class="active">Birden fazla kazanma yöntemi — her gün daha fazla Phy biriktir.</span>
-    <span data-l="en">Multiple earning methods — stack more Phy every single day.</span>
-    <span data-l="es">Múltiples métodos de ganancia — acumula más Phy cada día.</span>
-  </p>
-  <div class="earn-scroll-wrap">
-    <!-- Left: feature cards -->
-    <div class="earn-feature-list">
+</section>
 
-      <div class="earn-feature-card is-active fade-up" data-screen="3" style="--accent:linear-gradient(90deg,var(--purple),#6366F1)">
-        <div class="accent-line"></div>
-        <div class="earn-feat-icon" style="background:rgba(139,92,246,.12)">⏰</div>
-        <h3><span data-l="tr" class="active">Saatlik Bonus</span><span data-l="en">Hourly Bonus</span><span data-l="es">Bono por Hora</span></h3>
-        <p><span data-l="tr" class="active">Her saat ücretsiz Phy talep et. Her seferinde +50 Phy, günde 24 kez, tamamen ücretsiz.</span><span data-l="en">Claim free Phy every hour. +50 Phy each time, 24 times a day, completely free.</span><span data-l="es">Reclama Phy gratis cada hora. +50 Phy cada vez, 24 veces al día, sin costo.</span></p>
-        <span class="bento-tag tag-purple"><span data-l="tr" class="active">Her Saat</span><span data-l="en">Every Hour</span><span data-l="es">Cada Hora</span></span>
-        <div class="earn-feat-mobile-img"><img src="/img/tr-3.webp" alt="" loading="lazy"/></div>
-      </div>
-
-      <div class="earn-feature-card fade-up" data-screen="2" style="--accent:linear-gradient(90deg,var(--gold),#F97316);transition-delay:.06s">
-        <div class="accent-line"></div>
-        <div class="earn-feat-icon" style="background:rgba(245,200,66,.1)">📺</div>
-        <h3><span data-l="tr" class="active">Reklam İzle</span><span data-l="en">Watch Ads</span><span data-l="es">Mira Anuncios</span></h3>
-        <p><span data-l="tr" class="active">İsteğe bağlı kısa ödüllü reklamlar izle. Her izlemede +100 Phy, günde en fazla 15 hak. Reklam izlemek zorunlu değildir.</span><span data-l="en">Watch optional short rewarded ads. +100 Phy per view, up to 15 times a day. Watching ads is never required.</span><span data-l="es">Mira anuncios cortos y opcionales. +100 Phy por visualización, hasta 15 veces al día. Ver anuncios es voluntario.</span></p>
-        <span class="bento-tag tag-gold"><span data-l="tr" class="active">15 Reklam / Gün</span><span data-l="en">15 Ads / Day</span><span data-l="es">15 Anuncios / Día</span></span>
-        <div class="earn-feat-mobile-img"><img src="/img/tr-2.webp" alt="" loading="lazy"/></div>
-      </div>
-
-      <div class="earn-feature-card fade-up" data-screen="1" style="--accent:linear-gradient(90deg,var(--green),#06B6D4);transition-delay:.12s">
-        <div class="accent-line"></div>
-        <div class="earn-feat-icon" style="background:rgba(34,245,160,.08)">🧠</div>
-        <h3><span data-l="tr" class="active">Bilgi Yarışması</span><span data-l="en">Trivia</span><span data-l="es">Trivia</span></h3>
-        <p><span data-l="tr" class="active">Matematik, Genel Kültür, Spor, Teknoloji, Coğrafya, Sinema ve Kripto kategorilerinde sorular çöz. Her doğru cevap +15 Phy (günde en fazla 60).</span><span data-l="en">Answer questions in Math, General Knowledge, Sports, Technology, Geography, Cinema and Crypto. +15 Phy per correct answer (up to 60 per day).</span><span data-l="es">Responde preguntas de Matemáticas, Cultura General, Deportes, Tecnología, Geografía, Cine y Cripto. +15 Phy por respuesta correcta (hasta 60 al día).</span></p>
-        <span class="bento-tag tag-green"><span data-l="tr" class="active">7 Kategori</span><span data-l="en">7 Categories</span><span data-l="es">7 Categorías</span></span>
-        <div class="earn-feat-mobile-img"><img src="/img/tr-1.webp" alt="" loading="lazy"/></div>
-      </div>
-
-      <div class="earn-feature-card fade-up" data-screen="4" style="--accent:linear-gradient(90deg,#F97316,var(--pink));transition-delay:.18s">
-        <div class="accent-line"></div>
-        <div class="earn-feat-icon" style="background:rgba(249,115,22,.1)">🔥</div>
-        <h3><span data-l="tr" class="active">Günlük Seri</span><span data-l="en">Daily Streak</span><span data-l="es">Racha Diaria</span></h3>
-        <p><span data-l="tr" class="active">Her gün giriş yaparak seri oluştur. 1–6. günler 50'den 400 Phy'ye yükseliyor; 7. gün Sürpriz Kutu: 500–3.000 Phy!</span><span data-l="en">Log in every day to build your streak. Days 1–6 earn from 50 to 400 Phy; Day 7 Surprise Box: 500–3,000 Phy!</span><span data-l="es">Entra cada día para tu racha. Los días 1–6 ganan de 50 a 400 Phy; el Día 7 Caja Sorpresa: 500–3.000 Phy!</span></p>
-        <span class="bento-tag" style="background:rgba(249,115,22,.12);color:#F97316;border:1px solid rgba(249,115,22,.25)"><span data-l="tr" class="active">7. Gün Sürpriz</span><span data-l="en">Day 7 Surprise</span><span data-l="es">Día 7 Sorpresa</span></span>
-        <div class="earn-feat-mobile-img"><img src="/img/tr-4.webp" alt="" loading="lazy"/></div>
-      </div>
-
-      <div class="earn-feature-card fade-up" data-screen="6" style="--accent:linear-gradient(90deg,#38BDF8,var(--purple));transition-delay:.24s">
-        <div class="accent-line"></div>
-        <div class="earn-feat-icon" style="background:rgba(56,189,248,.08)">👥</div>
-        <h3><span data-l="tr" class="active">Arkadaşını Davet Et</span><span data-l="en">Refer Friends</span><span data-l="es">Invita Amigos</span></h3>
-        <p><span data-l="tr" class="active">Davet ettiğin arkadaş uygulamada 500 Phy kazanınca 1.500 Phy senin. En fazla 10 arkadaş davet edilebilir.</span><span data-l="en">Get 1,500 Phy when a friend you invite earns 500 Phy in the app. Up to 10 friends can be invited.</span><span data-l="es">Recibe 1.500 Phy cuando un amigo que invites gane 500 Phy en la app. Se pueden invitar hasta 10 amigos.</span></p>
-        <span class="bento-tag" style="background:rgba(56,189,248,.1);color:#38BDF8;border:1px solid rgba(56,189,248,.22)"><span data-l="tr" class="active">Max 10 Davet · 1.500 Phy / Kişi</span><span data-l="en">Up to 10 Referrals · 1,500 Phy each</span><span data-l="es">Hasta 10 referidos · 1.500 Phy c/u</span></span>
-        <div class="earn-feat-mobile-img"><img src="/img/tr-6.webp" alt="" loading="lazy"/></div>
-      </div>
-
-    </div>
-
-    <!-- Right: sticky phone -->
-    <div class="earn-sticky-side" aria-hidden="true">
-      <div class="earn-sticky-phone">
-        <div class="phone-notch"></div>
-        <img id="earn-phone-img" src="/img/tr-3.webp" alt="Phyward uygulama ekranı" loading="lazy"/>
-      </div>
-    </div>
+<section class="sec" id="magaza" aria-labelledby="h-redeem">
+  <div class="wrap">
+    <h2 class="h2" id="h-redeem" data-i="rH">Hediye kartı nasıl alınır?</h2>
+    <p class="sec-lead" data-i="rLead">Mağaza’dan Siparişlerim ekranına üç adım.</p>
+    <ol class="ticket chamf">
+      <li class="stub">
+        <span class="num" data-i="r1n">Adım 1</span>
+        <h3 data-i="r1t">Kartını seç</h3>
+        <p data-i="r1d">Mağaza’da her kartın Phy fiyatı yazar. En düşük kart 30.000 Phy’den başlar.</p>
+      </li>
+      <li class="stub">
+        <span class="num" data-i="r2n">Adım 2</span>
+        <h3 data-i="r2t">Talebin kontrol edilir</h3>
+        <p data-i="r2d">Her talep elle kontrol edilip onaylanır. Kartlar stoka bağlıdır; kart stokta yoksa Phy bakiyen iade edilir.</p>
+      </li>
+      <li class="stub">
+        <span class="num" data-i="r3n">Adım 3</span>
+        <h3 data-i="r3t">Kodun Siparişlerim’de</h3>
+        <p data-i="r3d">Onaylanınca kodun, genellikle 24 saat içinde, uygulamadaki Siparişlerim ekranında görünür.</p>
+      </li>
+    </ol>
+    <p class="brands" data-i="brands">Mağaza’da Amazon, Steam ve Google Play gibi markaların kartları yer alabilir; seçenekler stoka göre değişir. Bu markalar kendi sahiplerinin ticari markasıdır, Phyward ile bağlantılı değildir ve Phyward’a sponsor olmaz.</p>
   </div>
-</div>
+</section>
 
-<!-- CTA -->
-<div class="cta-wrap" id="download">
-  <div class="cta-box fade-up">
-    <div class="cta-glow" aria-hidden="true"></div>
-    <img src="/logo.jpg" alt="Phyward" class="logo-mark"/>
-    <h2>
-      <span data-l="tr" class="active">Hemen Başla, Ücretsiz</span>
-      <span data-l="en">Start Earning Today, Free</span>
-      <span data-l="es">Empieza Hoy, Gratis</span>
-    </h2>
-    <p class="cta-desc">
-      <span data-l="tr" class="active">Phyward'ı indir, hesabını oluştur ve dakikalar içinde ilk Phy'ını kazan.</span>
-      <span data-l="en">Download Phyward, create your account and earn your first Phy in minutes.</span>
-      <span data-l="es">Descarga Phyward, crea tu cuenta y gana tu primer Phy en minutos.</span>
-    </p>
-    <a href="https://play.google.com/store/apps/details?id=com.phyward" class="btn-gplay" target="_blank" rel="noopener" style="margin:0 auto;display:inline-flex;">
-      <svg viewBox="0 0 24 24" fill="#000"><path d="M3.18 23.76c.3.17.64.24.98.21l13.1-13.1-2.83-2.83L3.18 23.76zm16.7-13.07l-2.6-1.5-3.17 3.17 3.17 3.16 2.62-1.51c.75-.43.75-1.47-.02-1.9zm-19.78-9.55C.04 1.33 0 1.54 0 1.77v20.46c0 .23.04.44.1.63L13.5 9.46zm3.08-.9L16.4 7.4l-2.83 2.83L.9.08c.44-.06.9.04 1.28.26z"/></svg>
-      <span data-l="tr" class="active">Google Play'den İndir</span>
-      <span data-l="en">Get it on Google Play</span>
-      <span data-l="es">Descargar en Google Play</span>
-    </a>
+<section class="sec" id="kurallar" aria-labelledby="h-fine">
+  <div class="wrap fp">
+    <h2 class="h2" id="h-fine" data-i="fH">İnce yazıyı büyük yazdık.</h2>
+    <ul>
+      <li data-i="f1">Phy, uygulama içi bir puandır. Parasal değeri yoktur; nakde çevrilemez, devredilemez ve satılamaz.</li>
+      <li data-i="f2">Hediye kartı talepleri stoka ve onaya bağlıdır. Her talebin karşılanacağı kesin değildir.</li>
+      <li data-i="f3">Phyward yalnızca 18 yaş ve üzeri kullanıcılar içindir.</li>
+      <li data-i="f4">Uygulama ücretsizdir. Uygulama içi satın alma ya da abonelik yoktur; reklam izlemek isteğe bağlıdır.</li>
+      <li data-i="f5">Cihaz başına bir hesap. Bot, VPN/proxy, emülatör ve çoklu hesap yasaktır; hesabın kapatılmasına yol açar.</li>
+    </ul>
   </div>
-</div>
+</section>
 
-<!-- BILMEN GEREKENLER -->
-<div class="section" id="disclaimer" style="padding-top:0">
-  <div class="section-label">
-    <span data-l="tr" class="active">Bilmen Gerekenler</span>
-    <span data-l="en">Good to Know</span>
-    <span data-l="es">Bueno Saber</span>
-  </div>
-  <h2 class="section-title" style="margin-bottom:36px">
-    <span data-l="tr" class="active">Önemli Bilgiler</span>
-    <span data-l="en">Important Information</span>
-    <span data-l="es">Información Importante</span>
-  </h2>
-  <div class="disclaimer-grid">
-    <div class="disc-card fade-up">
-      <div class="disc-icon">💎</div>
-      <p>
-        <span data-l="tr" class="active"><strong>Phy</strong>, uygulama içi sanal bir puandır; nakit değeri yoktur, devredilemez ve satılamaz.</span>
-        <span data-l="en"><strong>Phy</strong> is a virtual in-app point with no cash value. It cannot be transferred or sold.</span>
-        <span data-l="es"><strong>Phy</strong> es un punto virtual en la app sin valor en efectivo. No puede transferirse ni venderse.</span>
-      </p>
-    </div>
-    <div class="disc-card fade-up" style="transition-delay:.08s">
-      <div class="disc-icon">🔞</div>
-      <p>
-        <span data-l="tr" class="active">Phyward yalnızca <strong>18 yaş ve üzeri</strong> kullanıcılar içindir.</span>
-        <span data-l="en">Phyward is intended for users aged <strong>18 and over</strong> only.</span>
-        <span data-l="es">Phyward está destinado únicamente a usuarios de <strong>18 años o más</strong>.</span>
-      </p>
-    </div>
-    <div class="disc-card fade-up" style="transition-delay:.16s">
-      <div class="disc-icon">🎯</div>
-      <p>
-        <span data-l="tr" class="active">Uygulamada kumar veya şans oyunu yoktur. Güncel oranlar her zaman uygulamada ve <a href="/terms.html">Kullanım Şartları</a>'nda yer alır.</span>
-        <span data-l="en">There is no gambling or game of chance in the app. Current rates are always shown in the app and in the <a href="/terms.html">Terms of Service</a>.</span>
-        <span data-l="es">No hay juegos de azar en la app. Las tasas actuales siempre están disponibles en la app y en los <a href="/terms.html">Términos de Servicio</a>.</span>
-      </p>
-    </div>
-    <div class="disc-card fade-up" style="transition-delay:.24s">
-      <div class="disc-icon">🎯</div>
-      <p>
-        <span data-l="tr" class="active">Her görevin ödülü sen başlamadan önce gösterilir; sürpriz kesinti yoktur.</span>
-        <span data-l="en">Every task shows its reward before you start — no hidden deductions.</span>
-        <span data-l="es">Cada tarea muestra su recompensa antes de empezar — sin descuentos ocultos.</span>
-      </p>
-    </div>
-    <div class="disc-card fade-up" style="transition-delay:.32s">
-      <div class="disc-icon">⏱️</div>
-      <p>
-        <span data-l="tr" class="active">Hediye kartı talepleri güvenlik kontrolünden geçer. Talepleri en geç 24 saat içinde teslim etmeyi hedefliyoruz; ek kontrol gerektiğinde bu süre uzayabilir. Durumunu Siparişlerim ekranından takip edebilirsin.</span>
-        <span data-l="en">Gift card requests go through a security check. We aim to deliver within 24 hours; it may take longer if extra checks are needed. Track the status on the My Orders screen.</span>
-        <span data-l="es">Las solicitudes de tarjetas regalo pasan por un control de seguridad. Intentamos entregarlas en un máximo de 24 horas; puede tardar más si se necesitan controles adicionales. Sigue el estado en Mis Pedidos.</span>
-      </p>
+<section class="sec" id="sss" aria-labelledby="h-faq">
+  <div class="wrap">
+    <h2 class="h2" id="h-faq" data-i="qH">Sık sorulan sorular</h2>
+    <div class="faq">
+      <details><summary><span class="q" data-i="q1">Phyward ücretli mi?</span><span class="pl" aria-hidden="true"></span></summary><div class="a" data-i="a1">Hayır. Uygulama ücretsizdir; uygulama içi satın alma ya da abonelik yoktur.</div></details>
+      <details><summary><span class="q" data-i="q2">Phy nedir, paraya çevrilebilir mi?</span><span class="pl" aria-hidden="true"></span></summary><div class="a" data-i="a2">Phy, uygulamada topladığın bir puandır. Parasal değeri yoktur; nakde ya da kripto paraya çevrilemez, devredilemez ve satılamaz. Phy’ı yalnızca uygulamadaki Mağaza’da dijital hediye kartı talep etmek için kullanabilirsin.</div></details>
+      <details><summary><span class="q" data-i="q3">Phy’ı nasıl toplarım?</span><span class="pl" aria-hidden="true"></span></summary><div class="a" data-i="a3">Saatlik ödül (saatte bir 50 Phy), trivia (doğru cevap başına 15 Phy, günde en fazla 60), isteğe bağlı ödüllü reklamlar (her biri 100 Phy, tüm ekranlarda toplam günde en fazla 15), günlük seri (1–6. günler 50, 100, 150, 200, 300 ve 400 Phy; 7. gün 500 ile 3.000 Phy arası sürpriz kutu) ve arkadaş daveti (davet ettiğin arkadaş 500 Phy toplayınca sana 1.500 Phy, en fazla 10 davet).</div></details>
+      <details><summary><span class="q" data-i="q4">Hediye kartı için kaç Phy gerekir?</span><span class="pl" aria-hidden="true"></span></summary><div class="a" data-i="a4">Her kartın Phy fiyatı uygulamadaki Mağaza ekranında yazar. En düşük kart 30.000 Phy’den başlar.</div></details>
+      <details><summary><span class="q" data-i="q5">Hediye kartım ne zaman gelir?</span><span class="pl" aria-hidden="true"></span></summary><div class="a" data-i="a5">Talepler elle kontrol edilip onaylanır. Onaylanınca kodun, genellikle 24 saat içinde, uygulamadaki Siparişlerim ekranında görünür. Ek kontrol gerekirse bu süre uzayabilir. Kart stokta yoksa Phy bakiyen iade edilir.</div></details>
+      <details><summary><span class="q" data-i="q6">Her talep karşılanır mı?</span><span class="pl" aria-hidden="true"></span></summary><div class="a" data-i="a6">Hayır, her talebin karşılanacağı kesin değildir. Talepler stoka ve onaya bağlıdır; kurallara aykırı kullanım görülen hesaplarda talepler reddedilebilir.</div></details>
+      <details><summary><span class="q" data-i="q7">Reklam izlemek zorunlu mu?</span><span class="pl" aria-hidden="true"></span></summary><div class="a" data-i="a7">Hayır. Ödüllü reklamlar tamamen isteğe bağlıdır. İzlemesen de diğer tüm yollarla Phy toplayabilirsin.</div></details>
+      <details><summary><span class="q" data-i="q8">Neden 18 yaş sınırı var?</span><span class="pl" aria-hidden="true"></span></summary><div class="a" data-i="a8">Phy dijital hediye kartı talep etmek için kullanılabildiğinden Phyward yalnızca 18 yaş ve üzeri kullanıcılar içindir.</div></details>
+      <details><summary><span class="q" data-i="q9">Birden fazla hesap açabilir miyim?</span><span class="pl" aria-hidden="true"></span></summary><div class="a" data-i="a9">Hayır. Her cihazda yalnızca bir hesap açılabilir. Bot, VPN/proxy, emülatör kullanmak ya da birden fazla hesap açmak yasaktır ve hesabın kapatılmasına yol açar.</div></details>
+      <details><summary><span class="q" data-i="q10">Hesabımı nasıl silerim?</span><span class="pl" aria-hidden="true"></span></summary><div class="a" data-i="a10">Uygulamada Profil → “Hesabı Kalıcı Olarak Sil” seçeneğini kullan, <a href="/delete-account">phyward.com/delete-account</a> sayfasını ziyaret et ya da <a href="mailto:support@phyward.com">support@phyward.com</a> adresine yaz.</div></details>
+      <details><summary><span class="q" data-i="q11">Destek ekibine nasıl ulaşırım?</span><span class="pl" aria-hidden="true"></span></summary><div class="a" data-i="a11"><a href="mailto:support@phyward.com">support@phyward.com</a> adresine e-posta gönder.</div></details>
     </div>
   </div>
-</div>
+</section>
 
-<!-- SSS / FAQ -->
-<div class="section" id="faq" style="padding-top:0">
-  <div class="section-label">
-    <span data-l="tr" class="active">Sık Sorulan Sorular</span>
-    <span data-l="en">Frequently Asked Questions</span>
-    <span data-l="es">Preguntas Frecuentes</span>
+<section class="final" id="indir" aria-labelledby="h-final">
+  <div class="wrap">
+    <div class="final-box chamf">
+      <svg class="bigp" viewBox="0 0 44 64" aria-hidden="true"><use href="#p"/></svg>
+      <div>
+        <h2 id="h-final" data-i="cH">Phyward’ı indir, ilk saatlik ödülünü al.</h2>
+        <p data-i="cSub">Android için ücretsiz. 18 yaş ve üzeri.</p>
+        <a class="btn" id="finalCta" href="https://play.google.com/store/apps/details?id=com.phyward" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+          <span data-i="cta2">Google Play’den indir</span>
+        </a>
+      </div>
+      <div class="final-qr">
+        <img src="img/play-qr.svg" width="132" height="132" loading="lazy" alt="Phyward’ın Google Play sayfasına giden QR kod" data-ialt="qrAlt2">
+        <span data-i="qrCap2">Telefonunla okut</span>
+      </div>
+    </div>
   </div>
-  <h2 class="section-title" style="margin-bottom:36px">
-    <span data-l="tr" class="active">SSS</span>
-    <span data-l="en">FAQ</span>
-    <span data-l="es">Preguntas</span>
-  </h2>
-  <div class="faq-list">
+</section>
+</main>
 
-    <details class="faq-item">
-      <summary class="faq-q">
-        <span data-l="tr" class="active">Phyward ücretli mi?</span>
-        <span data-l="en">Is Phyward free?</span>
-        <span data-l="es">¿Phyward es de pago?</span>
-      </summary>
-      <div class="faq-a">
-        <span data-l="tr" class="active">Hayır, tamamen ücretsiz. Uygulama içi satın alma veya abonelik yoktur.</span>
-        <span data-l="en">No, it's completely free. There are no in-app purchases or subscriptions.</span>
-        <span data-l="es">No, es completamente gratuito. No hay compras dentro de la app ni suscripciones.</span>
-      </div>
-    </details>
-
-    <details class="faq-item">
-      <summary class="faq-q">
-        <span data-l="tr" class="active">Phy nedir, paraya çevrilebilir mi?</span>
-        <span data-l="en">What is Phy? Can it be converted to cash?</span>
-        <span data-l="es">¿Qué es Phy? ¿Se puede convertir en dinero?</span>
-      </summary>
-      <div class="faq-a">
-        <span data-l="tr" class="active">Phy, uygulama içi sanal bir puandır; nakit veya kripto para değildir, devredilemez ve satılamaz. Phy'ni yalnızca uygulamadaki Mağaza'da dijital hediye kartlarına dönüştürebilirsin.</span>
-        <span data-l="en">Phy is a virtual in-app point. It is not cash or cryptocurrency, and it cannot be transferred or sold. You can only convert Phy into digital gift cards in the Store within the app.</span>
-        <span data-l="es">Phy es un punto virtual dentro de la app. No es dinero en efectivo ni criptomoneda, y no puede transferirse ni venderse. Solo puedes convertir Phy en tarjetas regalo digitales en la Tienda de la app.</span>
-      </div>
-    </details>
-
-    <details class="faq-item">
-      <summary class="faq-q">
-        <span data-l="tr" class="active">Nasıl Phy kazanırım?</span>
-        <span data-l="en">How do I earn Phy?</span>
-        <span data-l="es">¿Cómo gano Phy?</span>
-      </summary>
-      <div class="faq-a">
-        <span data-l="tr" class="active">Saatlik bonus (saatte bir 50 Phy), isteğe bağlı ödüllü reklamlar (her biri 100 Phy, günde en fazla 15), bilgi yarışması (her doğru cevap 15 Phy, günde en fazla 60), günlük giriş serisi (1–6. günler 50→400 Phy, 7. gün 500–3.000 Phy sürpriz) ve arkadaş daveti (davet ettiğin arkadaş 500 Phy kazanınca 1.500 Phy, en fazla 10 davet).</span>
-        <span data-l="en">Hourly bonus (50 Phy per hour), optional rewarded ads (100 Phy each, up to 15/day), trivia quiz (15 Phy per correct answer, up to 60/day), daily login streak (days 1–6 earn 50→400 Phy, day 7 is a 500–3,000 Phy surprise), and friend referrals (1,500 Phy once an invited friend earns 500 Phy, up to 10).</span>
-        <span data-l="es">Bono horario (50 Phy por hora), anuncios con recompensa opcionales (100 Phy cada uno, hasta 15/día), preguntas de trivia (15 Phy por respuesta correcta, hasta 60/día), racha diaria (días 1–6 ganan 50→400 Phy, día 7 sorpresa de 500–3.000 Phy) y referidos (1.500 Phy cuando un amigo invitado gane 500 Phy, hasta 10).</span>
-      </div>
-    </details>
-
-    <details class="faq-item">
-      <summary class="faq-q">
-        <span data-l="tr" class="active">Kaç Phy ile hediye kartı alabilirim?</span>
-        <span data-l="en">How many Phy do I need for a gift card?</span>
-        <span data-l="es">¿Cuántos Phy necesito para obtener una tarjeta regalo?</span>
-      </summary>
-      <div class="faq-a">
-        <span data-l="tr" class="active">Her kartın Phy fiyatı uygulamadaki Mağaza ekranında yazar. En düşük kart 30.000 Phy ile alınır.</span>
-        <span data-l="en">Each card shows its Phy price on the Store screen in the app. The lowest card starts at 30,000 Phy.</span>
-        <span data-l="es">Cada tarjeta muestra su precio en Phy en la pantalla de la Tienda en la app. La tarjeta más baja empieza en 30.000 Phy.</span>
-      </div>
-    </details>
-
-    <details class="faq-item">
-      <summary class="faq-q">
-        <span data-l="tr" class="active">Hediye kartım ne zaman gelir?</span>
-        <span data-l="en">When will my gift card arrive?</span>
-        <span data-l="es">¿Cuándo llegará mi tarjeta regalo?</span>
-      </summary>
-      <div class="faq-a">
-        <span data-l="tr" class="active">Talepler güvenlik kontrolünden geçer; en geç 24 saat içinde teslim etmeyi hedefliyoruz. Kod onaylanınca uygulamadaki Siparişlerim ekranında görünür. Stok yetersizliğinde Phy bakiyen iade edilir.</span>
-        <span data-l="en">Requests go through a security check; we aim to deliver within 24 hours. Once approved, the code appears on the My Orders screen in the app. If a card is out of stock, your Phy balance will be refunded.</span>
-        <span data-l="es">Las solicitudes pasan por un control de seguridad; intentamos entregar en un máximo de 24 horas. Cuando se apruebe, el código aparecerá en la pantalla Mis Pedidos de la app. Si una tarjeta está agotada, se reembolsa el saldo de Phy.</span>
-      </div>
-    </details>
-
-    <details class="faq-item">
-      <summary class="faq-q">
-        <span data-l="tr" class="active">Reklam izlemek zorunlu mu?</span>
-        <span data-l="en">Is watching ads required?</span>
-        <span data-l="es">¿Es obligatorio ver anuncios?</span>
-      </summary>
-      <div class="faq-a">
-        <span data-l="tr" class="active">Hayır. Ödüllü reklamlar tamamen isteğe bağlıdır; izlemeyenler yine de diğer tüm kazanma yollarından yararlanabilir.</span>
-        <span data-l="en">No. Rewarded ads are entirely optional; users who skip them can still use all other earning methods.</span>
-        <span data-l="es">No. Los anuncios con recompensa son completamente opcionales; los usuarios que los omitan pueden usar todos los demás métodos de ganancia.</span>
-      </div>
-    </details>
-
-    <details class="faq-item">
-      <summary class="faq-q">
-        <span data-l="tr" class="active">Neden 18 yaş sınırı var?</span>
-        <span data-l="en">Why is there an age restriction of 18+?</span>
-        <span data-l="es">¿Por qué hay una restricción de edad de 18 años?</span>
-      </summary>
-      <div class="faq-a">
-        <span data-l="tr" class="active">Phy gerçek değeri olan dijital hediye kartlarına dönüştürülebildiği için uygulama yalnızca 18 yaş ve üzeri kullanıcılar içindir.</span>
-        <span data-l="en">Because Phy can be converted into digital gift cards with real value, the app is restricted to users aged 18 and over.</span>
-        <span data-l="es">Debido a que Phy puede convertirse en tarjetas regalo digitales con valor real, la app está restringida a usuarios de 18 años o más.</span>
-      </div>
-    </details>
-
-    <details class="faq-item">
-      <summary class="faq-q">
-        <span data-l="tr" class="active">Birden fazla hesap açabilir miyim?</span>
-        <span data-l="en">Can I create more than one account?</span>
-        <span data-l="es">¿Puedo crear más de una cuenta?</span>
-      </summary>
-      <div class="faq-a">
-        <span data-l="tr" class="active">Hayır. Her cihazdan yalnızca bir hesap açılabilir. Bot, VPN/proxy, emülatör kullanmak veya birden fazla hesap açmak yasaktır ve hesabın kapatılmasına neden olur.</span>
-        <span data-l="en">No. Only one account is allowed per device. Using bots, VPN/proxy, emulators, or creating multiple accounts is prohibited and will result in account suspension.</span>
-        <span data-l="es">No. Solo se permite una cuenta por dispositivo. El uso de bots, VPN/proxy, emuladores o la creación de múltiples cuentas está prohibido y resultará en la suspensión de la cuenta.</span>
-      </div>
-    </details>
-
-    <details class="faq-item">
-      <summary class="faq-q">
-        <span data-l="tr" class="active">Hesabımı nasıl silerim?</span>
-        <span data-l="en">How do I delete my account?</span>
-        <span data-l="es">¿Cómo elimino mi cuenta?</span>
-      </summary>
-      <div class="faq-a">
-        <span data-l="tr" class="active">Uygulamada Profil → "Hesabı Kalıcı Olarak Sil" seçeneğini kullan; ya da <a href="/delete-account.html">phyward.com/delete-account</a> sayfasını ziyaret et ya da <a href="mailto:support@phyward.com">support@phyward.com</a> adresine yaz.</span>
-        <span data-l="en">In the app, go to Profile → "Permanently Delete Account"; or visit <a href="/delete-account.html">phyward.com/delete-account</a>; or email <a href="mailto:support@phyward.com">support@phyward.com</a>.</span>
-        <span data-l="es">En la app, ve a Perfil → "Eliminar cuenta permanentemente"; o visita <a href="/delete-account.html">phyward.com/delete-account</a>; o escribe a <a href="mailto:support@phyward.com">support@phyward.com</a>.</span>
-      </div>
-    </details>
-
-    <details class="faq-item">
-      <summary class="faq-q">
-        <span data-l="tr" class="active">Destek ekibine nasıl ulaşırım?</span>
-        <span data-l="en">How do I contact support?</span>
-        <span data-l="es">¿Cómo contacto al equipo de soporte?</span>
-      </summary>
-      <div class="faq-a">
-        <span data-l="tr" class="active"><a href="mailto:support@phyward.com">support@phyward.com</a> adresine e-posta göndererek ulaşabilirsin.</span>
-        <span data-l="en">Send an email to <a href="mailto:support@phyward.com">support@phyward.com</a>.</span>
-        <span data-l="es">Envía un correo electrónico a <a href="mailto:support@phyward.com">support@phyward.com</a>.</span>
-      </div>
-    </details>
-
-  </div>
-</div>
-
-<!-- FOOTER -->
 <footer>
-  <div class="footer-inner">
-    <div class="footer-logo">
-      <img src="/logo.jpg" alt="Phyward"/>
-      <span>Phyward</span>
+  <div class="wrap">
+    <div class="ft-top">
+      <a class="brand" href="#top" aria-label="Phyward"><span class="pmark"><svg viewBox="0 0 44 64" aria-hidden="true"><use href="#p"/></svg></span><span>Phyward</span></a>
+      <nav class="ft-links" aria-label="Alt menü" data-ia="ftAria">
+        <a href="/privacy" data-i="ftPrivacy">Gizlilik Politikası</a>
+        <a href="/terms" data-i="ftTerms">Kullanım Şartları</a>
+        <a href="/delete-account" data-i="ftDelete">Hesap silme</a>
+        <a href="mailto:support@phyward.com">support@phyward.com</a>
+      </nav>
     </div>
-    <div class="footer-links">
-      <a href="/privacy.html"><span data-l="tr" class="active">Gizlilik</span><span data-l="en">Privacy</span><span data-l="es">Privacidad</span></a>
-      <a href="/terms.html"><span data-l="tr" class="active">Kullanım Şartları</span><span data-l="en">Terms</span><span data-l="es">Términos</span></a>
-      <a href="/delete-account.html"><span data-l="tr" class="active">Hesap Sil</span><span data-l="en">Delete Account</span><span data-l="es">Eliminar Cuenta</span></a>
-      <a href="#faq"><span data-l="tr" class="active">SSS</span><span data-l="en">FAQ</span><span data-l="es">Preguntas</span></a>
-      <a href="mailto:support@phyward.com">support@phyward.com</a>
-    </div>
-    <div class="footer-copy">© 2026 Phyward</div>
+    <p class="legal" data-i="legal">Phy, uygulama içi bir puandır; parasal değeri yoktur ve nakde çevrilemez. Hediye kartı talepleri stoka ve onaya bağlıdır; karşılanması kesin değildir. Phyward yalnızca 18 yaş ve üzeri kullanıcılar içindir. Amazon, Steam, Google Play ve diğer hediye kartı markaları kendi sahiplerinin ticari markalarıdır; Phyward ile bağlantılı değildir ve Phyward’a sponsor olmaz. Google Play, Google LLC’nin ticari markasıdır.</p>
+    <p class="copy">© 2026 Phyward</p>
   </div>
 </footer>
 
-<!-- MOBILE DOWNLOAD BAR -->
-<div id="mobile-dl-bar">
-  <a href="https://play.google.com/store/apps/details?id=com.phyward" target="_blank" rel="noopener">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76c.3.17.64.24.98.21l13.1-13.1-2.83-2.83L3.18 23.76zm16.7-13.07l-2.6-1.5-3.17 3.17 3.17 3.16 2.62-1.51c.75-.43.75-1.47-.02-1.9zm-19.78-9.55C.04 1.33 0 1.54 0 1.77v20.46c0 .23.04.44.1.63L13.5 9.46zm3.08-.9L16.4 7.4l-2.83 2.83L.9.08c.44-.06.9.04 1.28.26z"/></svg>
-    <span data-l="tr" class="active">Google Play'den İndir</span>
-    <span data-l="en">Get it on Google Play</span>
-    <span data-l="es">Descargar en Google Play</span>
-  </a>
+<div class="mbar" id="mbar" aria-hidden="true">
+  <a class="btn btn-mag" href="https://play.google.com/store/apps/details?id=com.phyward" target="_blank" rel="noopener" tabindex="-1" id="mbarBtn"><span data-i="cta3">Google Play’den indir</span></a>
 </div>
 
 <script>
-  /* ── Lang ──────────────────────────────────────── */
-  let currentLang = 'tr';
-  function setLang(lang, btn) {
-    currentLang = lang;
-    document.querySelectorAll('[data-l]').forEach(el => {
-      el.classList.toggle('active', el.dataset.l === lang);
+(function () {
+  var T = {
+    en: {
+      skip: "Skip to content",
+      navAria: "Main menu", langAria: "Language", n1: "Where Phy comes from", n2: "Gift cards", n3: "FAQ", navCta: "Get the app",
+      kicker: "Free on Android. <b>For ages 18 and up.</b>",
+      h1: "Turn spare minutes into points, and points into gift cards.",
+      lead: "Phyward is a rewards app for Android. Answer trivia, claim your hourly reward and keep your daily streak going. Then use the Phy points you collect to request digital gift cards in the in-app Store.",
+      cta: "Get it on Google Play", qrAlt: "QR code linking to Phyward on Google Play", qrCap: "On a computer? Scan it with your phone’s camera.",
+      heroFine: "Phy is an in-app point with no monetary value.",
+      sbAria: "Phy reward display", sbPause: "Pause the display", sbPlay: "Play the display",
+      sb1b: "Hourly", sb1l: "Hourly reward", sb1n: "Claim once an hour",
+      sb2b: "Trivia", sb2l: "Correct answer", sb2n: "Up to 60 a day",
+      sb3b: "Ads", sb3l: "Rewarded ad", sb3n: "Optional, up to 15 a day",
+      sb4b: "Streak", sb4l: "Day 7 of your streak", sb4n: "Surprise box: 500 to 3,000 Phy",
+      sb5b: "Invite", sb5l: "Friend invite", sb5n: "Once your friend collects 500 Phy, up to 10 invites",
+      wH: "Where does Phy come from?", wLead: "Five ways, each with a fixed value and a clear daily limit.",
+      w1t: "Hourly reward", w1d: "Open the app and claim your hourly reward. A new one is ready an hour later.", w1m: "once an hour",
+      w2t: "Trivia", w2d: "Questions on math, general knowledge, sports, technology, geography and film.", w2m: "per correct answer, up to 60 a day",
+      w3t: "Rewarded ads", w3d: "Watch a short ad if you want to. It’s entirely optional, and every other way stays open if you don’t.", w3m: "per ad, up to 15 a day across all screens",
+      w4t: "Daily streak", w4d: "Open the app every day; the reward grows day by day, and day 7 opens a surprise box.", w4m: "days 1–6; day 7 between 500 and 3,000 Phy",
+      w5t: "Friend invites", w5v: "1,500 Phy", w5d: "Share your invite code. When a friend you invited collects 500 Phy in the app, the reward is yours.", w5m: "per invite, up to 10 invites",
+      soon: "Coming soon: surveys.",
+      altTrivia: "Trivia screen: after a correct answer, choose 15 Phy without an ad or 100 Phy with one", capTrivia: "After a correct answer, you choose: 15 Phy without an ad, or 100 Phy with an optional ad.",
+      altHourly: "Hourly reward screen showing +50 Phy and today’s ad allowance", capHourly: "The hourly reward screen. Your ads left for the day appear below it.",
+      sH: "Seven days, a little more each day.", sLead: "Open the app each day and claim your daily reward. If you’re away for more than 48 hours, your streak goes back to day 1; after day 7 it starts over.",
+      d1s: "Day 1: 50 Phy", d2s: "Day 2: 100 Phy", d3s: "Day 3: 150 Phy", d4s: "Day 4: 200 Phy", d5s: "Day 5: 300 Phy", d6s: "Day 6: 400 Phy", d7s: "Day 7: surprise box between 500 and 3,000 Phy",
+      d1: "Day 1", d2: "Day 2", d3: "Day 3", d4: "Day 4", d5: "Day 5", d6: "Day 6", d7: "Day 7",
+      boxNote: "Day 7 surprise box: between <b>500 and 3,000 Phy</b>.",
+      altStreak: "Daily streak screen with seven reward boxes and the current streak", capStreak: "The streak screen shows which day you’re on and what’s next.",
+      rH: "How do gift cards work?", rLead: "Three steps from the Store to My Orders.",
+      r1n: "Step 1", r1t: "Pick a card", r1d: "Every card shows its Phy price in the Store. The lowest-priced card starts at 30,000 Phy.",
+      r2n: "Step 2", r2t: "We review your request", r2d: "Each request is checked and approved by hand. Cards depend on stock; if a card is out of stock, your Phy is returned to your balance.",
+      r3n: "Step 3", r3t: "Your code appears in My Orders", r3d: "Once approved, usually within 24 hours, your code appears on the My Orders screen in the app.",
+      brands: "The Store may include cards from brands such as Amazon, Steam and Google Play; options vary with stock. These brands are trademarks of their respective owners, are not affiliated with Phyward and do not sponsor Phyward.",
+      fH: "We set the fine print in large type.",
+      f1: "Phy is an in-app point. It has no monetary value and can’t be exchanged for cash, transferred or sold.",
+      f2: "Gift card requests depend on stock and approval. Not every request will necessarily be fulfilled.",
+      f3: "Phyward is only for users aged 18 and over.",
+      f4: "The app is free. There are no in-app purchases or subscriptions, and watching ads is optional.",
+      f5: "One account per device. Bots, VPNs or proxies, emulators and multiple accounts are not allowed and lead to account closure.",
+      qH: "Frequently asked questions",
+      q1: "Does Phyward cost anything?", a1: "No. The app is free, with no in-app purchases or subscriptions.",
+      q2: "What is Phy? Can I turn it into money?", a2: "Phy is a point you collect in the app. It has no monetary value; it can’t be exchanged for cash or cryptocurrency, transferred or sold. You can only use Phy to request digital gift cards in the app’s Store.",
+      q3: "How do I collect Phy?", a3: "Hourly reward (50 Phy once an hour), trivia (15 Phy per correct answer, up to 60 a day), optional rewarded ads (100 Phy each, up to 15 a day across all screens), daily streak (days 1–6 give 50, 100, 150, 200, 300 and 400 Phy; day 7 is a surprise box between 500 and 3,000 Phy) and friend invites (1,500 Phy for you once an invited friend collects 500 Phy, up to 10 invites).",
+      q4: "How much Phy does a gift card take?", a4: "Every card shows its Phy price on the Store screen in the app. The lowest-priced card starts at 30,000 Phy.",
+      q5: "When will my gift card arrive?", a5: "Requests are checked and approved by hand. Once approved, usually within 24 hours, your code appears on the My Orders screen in the app. It can take longer if extra checks are needed. If a card is out of stock, your Phy is returned to your balance.",
+      q6: "Is every request fulfilled?", a6: "Not necessarily. Requests depend on stock and approval, and requests from accounts that break the rules may be declined.",
+      q7: "Do I have to watch ads?", a7: "No. Rewarded ads are entirely optional. You can collect Phy in every other way without them.",
+      q8: "Why is Phyward 18+?", a8: "Because Phy can be used to request digital gift cards, Phyward is only for users aged 18 and over.",
+      q9: "Can I have more than one account?", a9: "No. Only one account is allowed per device. Using bots, VPNs or proxies, emulators, or more than one account is not allowed and leads to account closure.",
+      q10: "How do I delete my account?", a10: "In the app, go to Profile → “Permanently Delete Account”, visit <a href=\"/delete-account\">phyward.com/delete-account</a> or email <a href=\"mailto:support@phyward.com\">support@phyward.com</a>.",
+      q11: "How do I contact support?", a11: "Email us at <a href=\"mailto:support@phyward.com\">support@phyward.com</a>.",
+      cH: "Install Phyward and claim your first hourly reward.", cSub: "Free on Android. For ages 18 and up.", cta2: "Get it on Google Play",
+      qrAlt2: "QR code linking to Phyward on Google Play", qrCap2: "Scan with your phone",
+      ftAria: "Footer menu", ftPrivacy: "Privacy Policy", ftTerms: "Terms of Use", ftDelete: "Delete account",
+      legal: "Phy is an in-app point; it has no monetary value and can’t be exchanged for cash. Gift card requests depend on stock and approval, and fulfilment isn’t assured. Phyward is only for users aged 18 and over. Amazon, Steam, Google Play and other gift card brands are trademarks of their respective owners; they are not affiliated with Phyward and do not sponsor Phyward. Google Play is a trademark of Google LLC.",
+      cta3: "Get it on Google Play",
+      _title: "Phyward: Answer trivia, collect Phy, redeem gift cards",
+      _desc: "Phyward is a free rewards app for Android. Answer trivia, claim hourly rewards, keep your daily streak and use the Phy points you collect toward digital gift cards. 18+"
+    },
+    es: {
+      skip: "Saltar al contenido",
+      navAria: "Menú principal", langAria: "Idioma", n1: "De dónde salen los Phy", n2: "Tarjetas regalo", n3: "Preguntas", navCta: "Descargar la app",
+      kicker: "Gratis en Android. <b>Solo para mayores de 18 años.</b>",
+      h1: "Convierte tus ratos libres en puntos, y tus puntos en tarjetas regalo.",
+      lead: "Phyward es una app de recompensas para Android. Responde trivias, recoge tu recompensa de cada hora y mantén tu racha diaria. Con los puntos Phy que reúnas, pide tarjetas regalo digitales en la Tienda de la app.",
+      cta: "Descárgala en Google Play", qrAlt: "Código QR que lleva a Phyward en Google Play", qrCap: "¿Estás en el ordenador? Escanéalo con la cámara del móvil.",
+      heroFine: "Phy es un punto dentro de la app y no tiene valor monetario.",
+      sbAria: "Marcador de recompensas Phy", sbPause: "Pausar el marcador", sbPlay: "Reanudar el marcador",
+      sb1b: "Cada hora", sb1l: "Recompensa por hora", sb1n: "Una vez por hora",
+      sb2b: "Trivia", sb2l: "Respuesta correcta", sb2n: "Hasta 60 al día",
+      sb3b: "Anuncios", sb3l: "Anuncio con recompensa", sb3n: "Opcional, hasta 15 al día",
+      sb4b: "Racha", sb4l: "Día 7 de tu racha", sb4n: "Caja sorpresa: de 500 a 3.000 Phy",
+      sb5b: "Invitar", sb5l: "Invitar a un amigo", sb5n: "Cuando tu amigo reúna 500 Phy, hasta 10 invitaciones",
+      wH: "¿De dónde salen los Phy?", wLead: "Cinco formas, cada una con su valor fijo y su límite diario claro.",
+      w1t: "Recompensa por hora", w1d: "Abre la app y recoge tu recompensa. Una hora después tendrás otra lista.", w1m: "una vez por hora",
+      w2t: "Trivia", w2d: "Preguntas de matemáticas, cultura general, deportes, tecnología, geografía y cine.", w2m: "por respuesta correcta, hasta 60 al día",
+      w3t: "Anuncios con recompensa", w3d: "Mira un anuncio corto si te apetece. Es totalmente opcional y, si no lo haces, el resto de formas siguen disponibles.", w3m: "por anuncio, hasta 15 al día sumando todas las pantallas",
+      w4t: "Racha diaria", w4d: "Entra en la app cada día: la recompensa crece día a día y el día 7 se abre una caja sorpresa.", w4m: "días 1–6; el día 7, entre 500 y 3.000 Phy",
+      w5t: "Invitar a amigos", w5v: "1.500 Phy", w5d: "Comparte tu código de invitación. Cuando el amigo que invitaste reúna 500 Phy en la app, la recompensa es tuya.", w5m: "por invitación, hasta 10 invitaciones",
+      soon: "Próximamente: encuestas.",
+      altTrivia: "Pantalla de trivia: tras acertar, elige 15 Phy sin anuncio o 100 Phy con anuncio", capTrivia: "Tras una respuesta correcta, tú eliges: 15 Phy sin anuncio o 100 Phy con un anuncio opcional.",
+      altHourly: "Pantalla de recompensa por hora con +50 Phy y los anuncios disponibles del día", capHourly: "La pantalla de recompensa por hora. Debajo ves los anuncios que te quedan hoy.",
+      sH: "Siete días, un poco más cada día.", sLead: "Entra cada día y recoge tu recompensa diaria. Si pasas más de 48 horas sin entrar, la racha vuelve al día 1; al completar los siete días, empieza de nuevo.",
+      d1s: "Día 1: 50 Phy", d2s: "Día 2: 100 Phy", d3s: "Día 3: 150 Phy", d4s: "Día 4: 200 Phy", d5s: "Día 5: 300 Phy", d6s: "Día 6: 400 Phy", d7s: "Día 7: caja sorpresa de 500 a 3.000 Phy",
+      d1: "Día 1", d2: "Día 2", d3: "Día 3", d4: "Día 4", d5: "Día 5", d6: "Día 6", d7: "Día 7",
+      boxNote: "Caja sorpresa del día 7: entre <b>500 y 3.000 Phy</b>.",
+      altStreak: "Pantalla de racha diaria con siete casillas de recompensa y la racha actual", capStreak: "La pantalla de racha muestra en qué día estás y cuál es la siguiente recompensa.",
+      rH: "¿Cómo se pide una tarjeta regalo?", rLead: "Tres pasos de la Tienda a Mis Pedidos.",
+      r1n: "Paso 1", r1t: "Elige tu tarjeta", r1d: "En la Tienda cada tarjeta muestra su precio en Phy. La más económica empieza en 30.000 Phy.",
+      r2n: "Paso 2", r2t: "Revisamos tu solicitud", r2d: "Cada solicitud se revisa y aprueba a mano. Las tarjetas dependen del stock; si una no está disponible, te devolvemos los Phy a tu saldo.",
+      r3n: "Paso 3", r3t: "Tu código, en Mis Pedidos", r3d: "Una vez aprobada, normalmente en menos de 24 horas, tu código aparece en la pantalla Mis Pedidos de la app.",
+      brands: "La Tienda puede incluir tarjetas de marcas como Amazon, Steam y Google Play; las opciones cambian según el stock. Estas marcas pertenecen a sus respectivos propietarios, no están afiliadas a Phyward ni patrocinan Phyward.",
+      fH: "La letra pequeña, en letra grande.",
+      f1: "Phy es un punto dentro de la app. No tiene valor monetario y no se puede canjear por efectivo, transferir ni vender.",
+      f2: "Las solicitudes de tarjetas regalo dependen del stock y de la aprobación. No todas las solicitudes se atienden necesariamente.",
+      f3: "Phyward es solo para mayores de 18 años.",
+      f4: "La app es gratuita. No hay compras dentro de la app ni suscripciones, y ver anuncios es opcional.",
+      f5: "Una cuenta por dispositivo. Están prohibidos los bots, las VPN o proxies, los emuladores y las cuentas múltiples, y su uso conlleva el cierre de la cuenta.",
+      qH: "Preguntas frecuentes",
+      q1: "¿Phyward cuesta algo?", a1: "No. La app es gratuita y no tiene compras dentro de la app ni suscripciones.",
+      q2: "¿Qué es Phy? ¿Se puede convertir en dinero?", a2: "Phy es un punto que reúnes en la app. No tiene valor monetario: no se puede canjear por efectivo ni por criptomonedas, transferir ni vender. Solo puedes usar Phy para pedir tarjetas regalo digitales en la Tienda de la app.",
+      q3: "¿Cómo reúno Phy?", a3: "Recompensa por hora (50 Phy una vez por hora), trivia (15 Phy por respuesta correcta, hasta 60 al día), anuncios con recompensa opcionales (100 Phy cada uno, hasta 15 al día sumando todas las pantallas), racha diaria (los días 1–6 dan 50, 100, 150, 200, 300 y 400 Phy; el día 7 es una caja sorpresa de 500 a 3.000 Phy) e invitaciones a amigos (1.500 Phy para ti cuando un amigo invitado reúna 500 Phy, hasta 10 invitaciones).",
+      q4: "¿Cuántos Phy necesito para una tarjeta regalo?", a4: "Cada tarjeta muestra su precio en Phy en la pantalla de la Tienda de la app. La más económica empieza en 30.000 Phy.",
+      q5: "¿Cuándo llega mi tarjeta regalo?", a5: "Las solicitudes se revisan y aprueban a mano. Una vez aprobada, normalmente en menos de 24 horas, tu código aparece en la pantalla Mis Pedidos de la app. Puede tardar más si hace falta una revisión adicional. Si una tarjeta no está disponible, te devolvemos los Phy a tu saldo.",
+      q6: "¿Se atienden todas las solicitudes?", a6: "No necesariamente. Las solicitudes dependen del stock y de la aprobación, y las de cuentas que incumplan las normas pueden rechazarse.",
+      q7: "¿Es obligatorio ver anuncios?", a7: "No. Los anuncios con recompensa son totalmente opcionales. Puedes reunir Phy de todas las demás formas sin verlos.",
+      q8: "¿Por qué Phyward es para mayores de 18?", a8: "Como Phy puede usarse para pedir tarjetas regalo digitales, Phyward es solo para mayores de 18 años.",
+      q9: "¿Puedo tener más de una cuenta?", a9: "No. Solo se permite una cuenta por dispositivo. Usar bots, VPN o proxies, emuladores o más de una cuenta está prohibido y conlleva el cierre de la cuenta.",
+      q10: "¿Cómo elimino mi cuenta?", a10: "En la app, ve a Perfil → “Eliminar cuenta permanentemente”, visita <a href=\"/delete-account\">phyward.com/delete-account</a> o escribe a <a href=\"mailto:support@phyward.com\">support@phyward.com</a>.",
+      q11: "¿Cómo contacto con soporte?", a11: "Escríbenos a <a href=\"mailto:support@phyward.com\">support@phyward.com</a>.",
+      cH: "Instala Phyward y recoge tu primera recompensa por hora.", cSub: "Gratis en Android. Solo para mayores de 18 años.", cta2: "Descárgala en Google Play",
+      qrAlt2: "Código QR que lleva a Phyward en Google Play", qrCap2: "Escanéalo con el móvil",
+      ftAria: "Menú del pie", ftPrivacy: "Política de privacidad", ftTerms: "Términos de uso", ftDelete: "Eliminar cuenta",
+      legal: "Phy es un punto dentro de la app; no tiene valor monetario y no se puede canjear por efectivo. Las solicitudes de tarjetas regalo dependen del stock y de la aprobación, y su entrega no está asegurada. Phyward es solo para mayores de 18 años. Amazon, Steam, Google Play y las demás marcas de tarjetas regalo pertenecen a sus respectivos propietarios; no están afiliadas a Phyward ni patrocinan Phyward. Google Play es una marca de Google LLC.",
+      cta3: "Descárgala en Google Play",
+      _title: "Phyward: responde trivias, reúne Phy y pide tarjetas regalo",
+      _desc: "Phyward es una app de recompensas gratuita para Android. Responde trivias, recoge recompensas cada hora, mantén tu racha y usa tus puntos Phy para tarjetas regalo digitales. 18+"
+    }
+  };
+
+  var doc = document, root = doc.documentElement;
+  var q = function (s, el) { return Array.prototype.slice.call((el || doc).querySelectorAll(s)); };
+  var metaDesc = doc.querySelector('meta[name="description"]');
+  var TR = { _title: doc.title, _desc: metaDesc.getAttribute('content') };
+  q('[data-i]').forEach(function (el) { TR[el.getAttribute('data-i')] = el.innerHTML; });
+  q('[data-ia]').forEach(function (el) { TR[el.getAttribute('data-ia')] = el.getAttribute('aria-label'); });
+  q('[data-ialt]').forEach(function (el) { TR[el.getAttribute('data-ialt')] = el.getAttribute('alt'); });
+  T.tr = TR;
+
+  var lang = 'tr';
+  function pick() {
+    var p = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+    if (T[p]) return p;
+    try { var s = localStorage.getItem('phyward-lang'); if (T[s]) return s; } catch (e) {}
+    var n = (navigator.language || 'tr').slice(0, 2).toLowerCase();
+    return n === 'tr' ? 'tr' : n === 'es' ? 'es' : 'en';
+  }
+  function t(k) { return (T[lang] && T[lang][k] != null) ? T[lang][k] : TR[k]; }
+
+  function setLang(l, save) {
+    lang = T[l] ? l : 'tr';
+    root.lang = lang;
+    q('[data-i]').forEach(function (el) { el.innerHTML = t(el.getAttribute('data-i')); });
+    q('[data-ia]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-ia'))); });
+    q('[data-ialt]').forEach(function (el) { el.setAttribute('alt', t(el.getAttribute('data-ialt'))); });
+    q('img[data-shot]').forEach(function (el) { el.src = 'img/' + lang + '-' + el.getAttribute('data-shot') + '.webp'; });
+    doc.title = t('_title');
+    metaDesc.setAttribute('content', t('_desc'));
+    q('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+    if (save) { try { localStorage.setItem('phyward-lang', lang); } catch (e) {} }
+    syncCap(); syncPP();
+  }
+  q('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-lang'), true); }); });
+
+  /* segmented display: segments share the mitred geometry of the P mark */
+  var A = [[1.5,0],[42.5,0],[34.5,8],[9.5,8]];
+  var F = [[0,1.5],[8,9.5],[8,35.5],[4.5,39],[0,39]];
+  var G = [[5.5,40],[9.5,36],[34.5,36],[38.5,40],[34.5,44],[9.5,44]];
+  function mx(p) { return p.map(function (v) { return [44 - v[0], v[1]]; }); }
+  function my(p) { return p.map(function (v) { return [v[0], 80 - v[1]]; }); }
+  var SEG = [A, mx(F), my(mx(F)), my(A), my(F), F, G]; /* a b c d e f g */
+  var MAP = { '0':'1111110','1':'0110000','2':'1101101','3':'1111001','4':'0110011','5':'1011011','6':'1011111','7':'1110000','8':'1111111','9':'1111011',' ':'0000000' };
+  var NS = 'http://www.w3.org/2000/svg', SLOTS = 4, digits = [];
+  var box = doc.getElementById('sbDigits'), unit = box.querySelector('.sb-unit');
+  function poly(pts) { var p = doc.createElementNS(NS, 'polygon'); p.setAttribute('points', pts.map(function (v) { return v.join(','); }).join(' ')); return p; }
+  for (var i = 0; i < SLOTS; i++) {
+    var svg = doc.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 44 80'); svg.setAttribute('class', 'dg');
+    var g1 = doc.createElementNS(NS, 'g'); g1.setAttribute('class', 'ghost');
+    var g2 = doc.createElementNS(NS, 'g'); g2.setAttribute('class', 'lit');
+    var segs = [];
+    SEG.forEach(function (s) { g1.appendChild(poly(s)); var p = poly(s); g2.appendChild(p); segs.push(p); });
+    svg.appendChild(g1); svg.appendChild(g2); box.insertBefore(svg, unit); digits.push(segs);
+  }
+  function show(v) {
+    var s = String(v); while (s.length < SLOTS) s = ' ' + s;
+    digits.forEach(function (segs, d) {
+      var m = MAP[s.charAt(d)] || MAP[' '];
+      segs.forEach(function (p, k) { p.classList.toggle('on', m.charAt(k) === '1'); });
     });
-    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-    if (btn) btn.classList.add('active');
-    updatePhoneImg();
-    updateEarnPhone();
   }
 
-  /* ── Nav shrink ────────────────────────────────── */
-  window.addEventListener('scroll', () => {
-    document.getElementById('nav').classList.toggle('nav-small', scrollY > 60);
-  }, { passive: true });
-
-  /* ── Scroll reveals ────────────────────────────── */
-  const revealIO = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealIO.unobserve(e.target); } });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.fade-up,.fade-in').forEach(el => revealIO.observe(el));
-
-  /* ── Hero phone slideshow ──────────────────────── */
-  let _slide = 0;
-  let _slideTimer;
-  const SLIDE_COUNT = 6;
-
-  function updatePhoneImg() {
-    const img = document.getElementById('phone-img');
-    if (img) img.src = '/img/' + currentLang + '-' + (_slide + 1) + '.webp';
-    document.querySelectorAll('.phone-dot').forEach((d, i) => d.classList.toggle('active', i === _slide));
+  var opts = q('.sb-ctrl .opt'), cur = 0, timer = null, paused = false;
+  var cap = doc.getElementById('sbCap'), pp = doc.getElementById('sbPP');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function syncCap() {
+    var o = opts[cur]; var x = o.querySelectorAll('.x');
+    cap.innerHTML = '<strong>' + x[0].innerHTML + '</strong> <span>' + x[1].innerHTML + '</span><span class="sr-only">: ' + o.getAttribute('data-v') + ' Phy</span>';
   }
-
-  function goSlide(idx) {
-    _slide = idx;
-    updatePhoneImg();
-    clearInterval(_slideTimer);
-    _slideTimer = setInterval(nextSlide, 3200);
+  function syncPP() { pp.setAttribute('aria-label', t(paused ? 'sbPlay' : 'sbPause')); pp.setAttribute('data-paused', paused ? '1' : '0'); }
+  function go(n) {
+    cur = (n + opts.length) % opts.length;
+    opts.forEach(function (o, k) { o.setAttribute('aria-pressed', String(k === cur)); });
+    show(opts[cur].getAttribute('data-v')); syncCap();
   }
+  function play() { clearInterval(timer); if (!paused) timer = setInterval(function () { go(cur + 1); }, 2800); }
+  opts.forEach(function (o, k) { o.addEventListener('click', function () { paused = true; clearInterval(timer); syncPP(); go(k); }); });
+  pp.addEventListener('click', function () { paused = !paused; syncPP(); play(); });
+  if (reduce) { paused = true; }
 
-  function nextSlide() {
-    _slide = (_slide + 1) % SLIDE_COUNT;
-    updatePhoneImg();
-  }
+  setLang(pick(), false);
+  show('8888');
+  setTimeout(function () { go(0); play(); }, reduce ? 0 : 450);
 
-  _slideTimer = setInterval(nextSlide, 3200);
-
-  /* ── Earn sticky phone ─────────────────────────── */
-  let _earnScreen = 3;
-
-  function updateEarnPhone() {
-    const img = document.getElementById('earn-phone-img');
-    if (img) img.src = '/img/' + currentLang + '-' + _earnScreen + '.webp';
-    document.querySelectorAll('.earn-feat-mobile-img img').forEach(mimg => {
-      const sc = mimg.closest('.earn-feature-card').dataset.screen;
-      if (sc) mimg.src = '/img/' + currentLang + '-' + sc + '.webp';
+  /* mobile download bar: hidden while a main CTA is on screen */
+  var bar = doc.getElementById('mbar'), barBtn = doc.getElementById('mbarBtn');
+  if ('IntersectionObserver' in window) {
+    var vis = {};
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { vis[e.target.id] = e.isIntersecting; });
+      var hide = vis.heroCta || vis.finalCta || window.scrollY < 200;
+      bar.classList.toggle('show', !hide);
+      barBtn.tabIndex = hide ? -1 : 0;
+      bar.setAttribute('aria-hidden', hide ? 'true' : 'false');
     });
+    io.observe(doc.getElementById('heroCta')); io.observe(doc.getElementById('finalCta'));
   }
-
-  const earnIO = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        _earnScreen = e.target.dataset.screen;
-        document.querySelectorAll('.earn-feature-card').forEach(c => c.classList.remove('is-active'));
-        e.target.classList.add('is-active');
-        updateEarnPhone();
-      }
-    });
-  }, { threshold: 0.45, rootMargin: '-5% 0px -45% 0px' });
-  document.querySelectorAll('.earn-feature-card[data-screen]').forEach(c => earnIO.observe(c));
-
-  /* ── Spotlight ─────────────────────────────────── */
-  document.querySelectorAll('.bento-card,.earn-feature-card').forEach(card => {
-    card.addEventListener('mousemove', e => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
-  });
-
-  /* ── Mobile download bar ───────────────────────── */
-  const dlBar = document.getElementById('mobile-dl-bar');
-  if (dlBar) {
-    const hideSet = new Set();
-    const barIO = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) hideSet.add(e.target); else hideSet.delete(e.target); });
-      dlBar.classList.toggle('bar-hidden', hideSet.size > 0);
-    }, { threshold: 0.01 });
-    document.querySelectorAll('#download, .hero-actions .btn-gplay').forEach(t => barIO.observe(t));
-  }
+})();
 </script>
 </body>
 </html>

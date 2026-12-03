@@ -4,28 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phyward — Davet / Invite</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#08040F">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(160deg,#1a0b3d,#3b2a7a);color:#fff;text-align:center}
-  .card{max-width:420px;width:90%;padding:32px 24px;border-radius:20px;background:rgba(255,255,255,.07)}
-  h1{margin:8px 0 4px;font-size:26px}
-  p{color:#d9cdf5;line-height:1.5}
-  .code{font-size:28px;font-weight:800;letter-spacing:3px;margin:16px 0;padding:12px;border:2px dashed #e91e9c;border-radius:12px}
-  button,a.btn{display:block;width:100%;box-sizing:border-box;margin-top:12px;padding:14px;border:0;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none}
-  button{background:#fff;color:#3b2a7a}
-  a.btn{background:#e91e9c;color:#fff}
-  small{display:block;margin-top:18px;color:#b79ce0}
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;font:400 16px/1.55 'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#08040F;color:#F4EEFA;text-align:center}
+  .card{position:relative;max-width:420px;width:100%;padding:36px 24px 28px;background:linear-gradient(160deg,#2a1440,#130A21 60%);clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px),0 18px)}
+  .pm{width:64px;height:64px;margin:0 auto;border-radius:16px;background:linear-gradient(180deg,#E0067F,#2E2A7E 50%,#E0067F);display:grid;place-items:center}
+  .pm svg{width:24px;height:auto;display:block}
+  h1{margin:16px 0 6px;font:700 28px/1.1 'Chakra Petch',sans-serif}
+  p{color:#BDB2CF;margin:0}
+  p span{display:block;margin-top:8px;color:#988CAD}
+  .code{font:700 30px/1 'Chakra Petch',sans-serif;letter-spacing:4px;margin:22px 0 6px;padding:16px 12px;border:2px dashed #FF5CB4;color:#FFC93C;border-radius:6px;word-break:break-all}
+  button,a.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:12px;padding:12px;border:0;border-radius:6px;font:700 16px/1.2 'Figtree',sans-serif;cursor:pointer;text-decoration:none}
+  button{background:#F4EEFA;color:#14081F}
+  a.btn{background:#E0067F;color:#fff}
+  :focus-visible{outline:3px solid #FFC93C;outline-offset:3px}
+  small{display:block;margin-top:18px;font-size:14px}
+  small a{color:#BDB2CF;display:inline-block;padding:12px 4px}
 </style>
 </head>
 <body>
-<div class="card">
-  <div style="font-size:44px">🏆</div>
+<main class="card">
+  <div class="pm" aria-hidden="true"><svg viewBox="0 0 44 64"><path fill="#fff" d="M1.5 0H42.5L36.5 6H7.5ZM44 1.5V34.5L38 28.5V7.5ZM6 30H36.5L42.5 36H6ZM0 1.5L6 7.5V64H0Z"/></svg></div>
   <h1>Phyward</h1>
   <p id="msg">Bir arkadaşın seni Phyward'a davet etti! Uygulamayı indir, kayıt olurken bu davet kodunu gir.<br><span lang="en">A friend invited you to Phyward! Install the app and enter this invite code when you sign up.</span></p>
   <div class="code" id="code">—</div>
   <button id="copy" type="button">Kodu kopyala / Copy code</button>
   <a class="btn" id="store" href="https://play.google.com/store/apps/details?id=com.phyward">Google Play'den indir / Get it on Google Play</a>
-  <small><a href="/privacy.html" style="color:#b79ce0">Gizlilik Politikası / Privacy Policy</a></small>
-</div>
+  <small><a href="/privacy.html">Gizlilik Politikası / Privacy Policy</a></small>
+</main>
 <script>
   var ref = (new URLSearchParams(location.search).get('ref') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 32);
   var codeEl = document.getElementById('code');
